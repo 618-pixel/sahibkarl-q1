@@ -5,31 +5,38 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 :root {
-  --a-bg: #0d1417;
-  --a-bg-2: #111a1e;
-  --a-panel: #162126;
-  --a-panel-2: #1c282e;
-  --a-line: #26343a;
-  --a-line-2: #33444c;
-  --a-ink: #eaf1f2;
-  --a-ink-2: #b3c3c7;
-  --a-ink-3: #7e9298;
-  --a-ink-4: #5b6c73;
-  --a-brand: #2fbf94;
-  --a-brand-2: #23a67f;
-  --a-brand-dim: rgba(47, 191, 148, .12);
-  --a-danger: #ef5350;
-  --a-danger-dim: rgba(239, 83, 80, .12);
-  --a-warn: #f0b34a;
-  --a-warn-dim: rgba(240, 179, 74, .13);
-  --a-info: #5aa9f0;
-  --a-info-dim: rgba(90, 169, 240, .12);
+  /* 60% — İlıq Ağ / Açıq Krem fonlar */
+  --a-bg: #F6F9F7;
+  --a-bg-2: #EDF3EF;
+  --a-panel: #FFFFFF;
+  --a-panel-2: #F2F7F4;
+  --a-line: #DCE6E0;
+  --a-line-2: #C5D6CC;
+
+  /* Oxunaqlı tünd meşə-boz mətn rəngləri */
+  --a-ink: #102A20;
+  --a-ink-2: #2D4A3E;
+  --a-ink-3: #567367;
+  --a-ink-4: #7E968C;
+
+  /* 30% və 10% — Dərin Meşə Yaşılı və Bahar Yaşılı */
+  --a-brand: #1B4332;
+  --a-brand-2: #2D6A4F;
+  --a-brand-dim: rgba(45, 106, 79, .12);
+
+  /* Status rəngləri (açıq fona uyğunlaşdırılmış) */
+  --a-danger: #D32F2F;
+  --a-danger-dim: rgba(211, 47, 47, .10);
+  --a-warn: #B26A00;
+  --a-warn-dim: rgba(240, 179, 74, .18);
+  --a-info: #1976D2;
+  --a-info-dim: rgba(25, 118, 210, .10);
+
   --a-radius: 12px;
   --a-radius-sm: 8px;
-  --a-shadow: 0 18px 42px -18px rgba(0, 0, 0, .75);
+  --a-shadow: 0 14px 34px -12px rgba(16, 42, 32, .12);
   --a-vh: 100dvh;
 }
-
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: hidden; }
 
@@ -39,9 +46,9 @@ body {
   line-height: 1.5;
   color: var(--a-ink);
   background:
-    radial-gradient(1100px 500px at 12% -8%, rgba(47, 191, 148, .10), transparent 62%),
-    radial-gradient(900px 420px at 92% 0%, rgba(90, 169, 240, .08), transparent 60%),
-    var(--a-bg);
+  radial-gradient(1100px 500px at 12% -8%, rgba(45, 106, 79, .08), transparent 62%),
+  radial-gradient(900px 420px at 92% 0%, rgba(27, 67, 50, .05), transparent 60%),
+  var(--a-bg);
   min-height: var(--a-vh);
   -webkit-font-smoothing: antialiased;
 }
@@ -74,13 +81,44 @@ table { border-collapse: collapse; width: 100%; }
 }
 .a-login__brand { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
 .a-login__mark {
-  width: 38px; height: 38px; border-radius: 10px;
-  display: grid; place-items: center;
-  background: linear-gradient(160deg, var(--a-brand), #14705a);
-  color: #04120e; font-weight: 800; font-size: 16px; letter-spacing: -.03em;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: none;
+  flex: none;
 }
-.a-login__brand h1 { font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+
+.a-login__mark--sm {
+  width: 40px;
+  height: 40px;
+}
+
+.a-login__mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.35); /* Kənardakı şəffaf boşluğu kəsib loqonu iri göstərir */
+}
+/* Giriş hissəsi üçün loqo və yazı */
+.a-login__brand { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.a-login__logo { width: 38px; height: 38px; object-fit: contain; flex: none; }
+.a-login__brand h1 { font-size: 17px; font-weight: 700; letter-spacing: -.015em; }
 .a-login__brand p { font-size: 11px; color: var(--a-ink-3); margin-top: 1px; }
+
+/* Yuxarı panel (Header) üçün loqo və yazı */
+.a-top__brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.a-top__logo { width: 30px; height: 30px; object-fit: contain; flex: none; }
+.a-top__name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -.018em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .a-login__title { font-size: 19px; font-weight: 700; letter-spacing: -.02em; }
 .a-login__sub { font-size: 12px; color: var(--a-ink-3); margin-top: 3px; line-height: 1.55; }
 
@@ -121,7 +159,7 @@ select.a-input { appearance: none; background-image: none; padding-right: 30px; 
   white-space: nowrap;
 }
 .a-btn--block { width: 100%; }
-.a-btn--primary { background: var(--a-brand); color: #04120e; }
+.a-btn--primary { background: var(--a-brand); color: #FFFFFF; }
 .a-btn--primary:hover { background: var(--a-brand-2); }
 .a-btn--ghost { background: var(--a-panel-2); border-color: var(--a-line-2); color: var(--a-ink-2); }
 .a-btn--ghost:hover { border-color: var(--a-ink-4); color: var(--a-ink); }
@@ -137,7 +175,7 @@ select.a-input { appearance: none; background-image: none; padding-right: 30px; 
   margin-top: 13px; padding: 10px 12px;
   border-radius: var(--a-radius-sm);
   font-size: 12px; line-height: 1.55;
-  background: var(--a-danger-dim); color: #ff8c89;
+  background: var(--a-danger-dim); color: var(--a-danger);
   border: 1px solid rgba(239,83,80,.3);
 }
 .a-msg--ok { background: var(--a-brand-dim); color: var(--a-brand); border-color: rgba(47,191,148,.3); }
@@ -155,12 +193,11 @@ select.a-input { appearance: none; background-image: none; padding-right: 30px; 
   position: sticky; top: 0; z-index: 40;
   display: flex; align-items: center; gap: 12px;
   padding: 11px 18px;
-  background: rgba(13, 20, 23, .88);
+  background: rgba(255, 255, 255, .90);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--a-line);
 }
-.a-top__brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
-.a-top__brand strong { font-size: 13.5px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
+.a-top__brand strong { font-size: 16px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
 .a-top__badge {
   font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
   padding: 3px 7px; border-radius: 5px;
@@ -217,7 +254,7 @@ table.a-table tbody td {
   vertical-align: middle;
 }
 table.a-table tbody tr:last-child td { border-bottom: 0; }
-table.a-table tbody tr:hover { background: rgba(255,255,255,.02); }
+table.a-table tbody tr:hover { background: rgba(27, 67, 50, .04); }
 table.a-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .a-cell-name { display: flex; align-items: center; gap: 9px; min-width: 0; }
 .a-cell-name__avatar {

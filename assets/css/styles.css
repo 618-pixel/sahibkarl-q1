@@ -2031,3 +2031,818 @@ table.data tfoot td {
 @media (max-width: 720px) {
   .bizstate { padding: 10px 13px; font-size: 12px; }
 }
+/* ==========================================================================
+   3 RƏNGLİ YENİ DİZAYN KONSEPTİ (Krem + Dərin Meşə Yaşılı + İlıq Kəhrəba)
+   ========================================================================== */
+
+:root {
+  /* 1. İlıq Fil Dişi / Krem fonlar */
+  --bg: #FAF8F5;
+  --surface: #FFFFFF;
+  --surface-2: #F5F2EC;
+  --surface-3: #EFECE6;
+  --line: #E6E1D8;
+  --line-strong: #D2CBBF;
+
+  /* Oxunaqlı tünd meşə mətnləri */
+  --ink: #132A20;
+  --ink-2: #2F483D;
+  --ink-3: #5D7268;
+  --ink-4: #8A9B93;
+
+  /* 2. Dərin Meşə Yaşılı (Əsas brend rəngi) */
+  --accent: #1B4332;
+  --accent-600: #143326;
+  --accent-100: #E6F0EC;
+  --accent-200: #C8DFD5;
+
+  /* 3. İlıq Kəhrəba-Terracotta (Vahid vurğu və borc/xəbərdarlıq rəngi) */
+  --amber: #D97706;
+  --amber-600: #B45309;
+  --amber-100: #FEF3C7;
+  --danger: #C2591C;
+  --danger-100: #FFF4EC;
+  --warn: #D97706;
+  --warn-100: #FEF6E6;
+  --info: #1B4332;
+  --info-100: #E6F0EC;
+
+  --radius: 14px;
+  --radius-sm: 9px;
+  --shadow-1: 0 3px 14px -4px rgba(19, 42, 32, .06);
+  --shadow-2: 0 10px 28px -8px rgba(19, 42, 32, .14);
+  --shadow-3: 0 22px 52px -16px rgba(19, 42, 32, .25);
+}
+
+/* --- Sol Menyu (Dərin Meşə Yaşılı Sidebar) --- */
+html[data-theme='light'] .sidebar {
+  background: #1B4332;
+  border-right: 1px solid #143326;
+  color: #F4F7F5;
+}
+html[data-theme='light'] .sidebar .brand__name { color: #FFFFFF; }
+html[data-theme='light'] .sidebar .sidebar__close { color: rgba(255, 255, 255, .75); }
+html[data-theme='light'] .sidebar .sidebar__close:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+
+/* Biznes dəyişdirici (Sidebar içində) */
+html[data-theme='light'] .sidebar .bizswitch__btn {
+  background: rgba(255, 255, 255, .08);
+  border-color: rgba(255, 255, 255, .14);
+  color: #FFFFFF;
+}
+html[data-theme='light'] .sidebar .bizswitch__btn:hover {
+  background: rgba(255, 255, 255, .14);
+  border-color: rgba(255, 255, 255, .24);
+}
+html[data-theme='light'] .sidebar .bizswitch__text strong { color: #FFFFFF; }
+html[data-theme='light'] .sidebar .bizswitch__text small { color: rgba(255, 255, 255, .68); }
+html[data-theme='light'] .sidebar .bizswitch__chev { border-color: rgba(255, 255, 255, .65); }
+html[data-theme='light'] .sidebar .avatar--sq { background: #FAF8F5; color: #1B4332; }
+
+/* Naviqasiya elementləri */
+html[data-theme='light'] .sidebar .nav__label { color: rgba(255, 255, 255, .5); }
+html[data-theme='light'] .sidebar .nav__item { color: rgba(255, 255, 255, .82); border-radius: 9px; }
+html[data-theme='light'] .sidebar .nav__item svg { color: rgba(255, 255, 255, .6); }
+html[data-theme='light'] .sidebar .nav__item:hover { background: rgba(255, 255, 255, .09); color: #FFFFFF; }
+html[data-theme='light'] .sidebar .nav__item:hover svg { color: #FFFFFF; }
+
+/* Aktiv menyu elementi — ilıq krem pill */
+html[data-theme='light'] .sidebar .nav__item.is-active {
+  background: #FAF8F5;
+  color: #1B4332;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .12);
+}
+html[data-theme='light'] .sidebar .nav__item.is-active svg { color: #1B4332; }
+
+/* Menyu nişanları (3-cü rəng kəhrəba ilə) */
+html[data-theme='light'] .sidebar .nav__badge {
+  background: #2D6A4F;
+  color: #FFFFFF;
+  border-radius: 6px;
+}
+html[data-theme='light'] .sidebar .nav__badge--soft {
+  background: var(--amber);
+  color: #FFFFFF;
+}
+
+/* Sol menyunun alt hissəsi (İstifadəçi) */
+html[data-theme='light'] .sidebar__foot { border-top-color: rgba(255, 255, 255, .12); }
+html[data-theme='light'] .sidebar__user-text strong { color: #FFFFFF; }
+html[data-theme='light'] .sidebar__user-text small { color: rgba(255, 255, 255, .65); }
+html[data-theme='light'] .sidebar .avatar--sm { background: rgba(255, 255, 255, .15); color: #FFFFFF; }
+html[data-theme='light'] .sidebar__foot .iconbtn { color: rgba(255, 255, 255, .75); }
+html[data-theme='light'] .sidebar__foot .iconbtn:hover { background: rgba(255, 255, 255, .12); color: #FFFFFF; }
+
+/* --- Yuxarı Panel (Topbar) --- */
+html[data-theme='light'] .topbar {
+  background: rgba(250, 248, 245, .88);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar__bell-badge { background: var(--amber); }
+
+/* --- Əsas Biznes Banneri (Hero Card) --- */
+html[data-theme='light'] .hero {
+  background: linear-gradient(135deg, #1B4332 0%, #23533E 100%);
+  border: 1px solid #143326;
+  border-left: 1px solid #143326;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-2);
+}
+html[data-theme='light'] .hero__text h2 { color: #FFFFFF; font-size: 18px; }
+html[data-theme='light'] .hero__text p { color: rgba(255, 255, 255, .8); }
+
+/* Banner içindəki əsas düymə (3-cü rəng — İlıq Kəhrəba) */
+html[data-theme='light'] .hero__actions .btn--primary {
+  background: var(--amber);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(217, 119, 6, .35);
+}
+html[data-theme='light'] .hero__actions .btn--primary:hover {
+  background: var(--amber-600);
+}
+html[data-theme='light'] .hero__actions .btn:not(.btn--primary) {
+  background: rgba(255, 255, 255, .1);
+  border-color: rgba(255, 255, 255, .24);
+  color: #FFFFFF;
+}
+html[data-theme='light'] .hero__actions .btn:not(.btn--primary):hover {
+  background: rgba(255, 255, 255, .18);
+}
+
+/* --- Statistika Kartları və Cədvəl Kartları --- */
+.card, .stat {
+  box-shadow: var(--shadow-1);
+}
+html[data-theme='light'] .stat--danger {
+  background: linear-gradient(180deg, #FFF7F0 0%, #FFFFFF 100%);
+  border-color: #F5D5BE;
+}
+html[data-theme='light'] .stat--danger .stat__value {
+  color: var(--danger);
+}
+.stat__icon--warn { background: var(--warn-100); color: var(--amber); }
+.stat__icon--danger { background: var(--danger-100); color: var(--danger); }
+
+/* Qrafik sütunları */
+.bars__bar {
+  background: #1B4332;
+  border-radius: 6px 6px 0 0;
+  opacity: .92;
+}
+/* ==========================================================================
+   PREMIUM DARK FINTECH — DƏRİN ZÜMRÜD, İŞIQ PARILMILARI VƏ KƏHRƏBA VURĞU
+   ========================================================================== */
+
+html[data-theme='dark'] {
+  --bg: #070D0A !important;
+  --surface: #0D1712 !important;
+  --surface-2: #101D17 !important;
+  --surface-3: #15251E !important;
+  --line: #182D24 !important;
+  --line-strong: #234033 !important;
+
+  --ink: #F2F7F4 !important;
+  --ink-2: #C5D6CD !important;
+  --ink-3: #89A196 !important;
+  --ink-4: #5C7469 !important;
+
+  --accent: #10B981 !important;
+  --accent-600: #059669 !important;
+  --accent-100: rgba(16, 185, 129, .14) !important;
+  --accent-200: rgba(16, 185, 129, .26) !important;
+
+  --amber: #F59E0B !important;
+  --amber-600: #D97706 !important;
+  --danger: #F59E0B !important;
+  --danger-100: rgba(245, 158, 11, .13) !important;
+  --warn: #F59E0B !important;
+  --warn-100: rgba(245, 158, 11, .13) !important;
+  --info: #10B981 !important;
+  --info-100: rgba(16, 185, 129, .14) !important;
+
+  --shadow-1: 0 8px 24px -10px rgba(0, 0, 0, .72) !important;
+  --shadow-2: 0 16px 38px -12px rgba(0, 0, 0, .82) !important;
+  --shadow-3: 0 24px 60px -16px rgba(0, 0, 0, .92) !important;
+}
+
+/* Əsas fon və iş sahəsi — dərin gecə-zümrüd atmosferi */
+html[data-theme='dark'] body,
+html[data-theme='dark'] .app,
+html[data-theme='dark'] .main {
+  background:
+    radial-gradient(900px 420px at 78% 12%, rgba(16, 185, 129, .08), transparent 65%),
+    radial-gradient(700px 380px at 22% 85%, rgba(5, 150, 105, .07), transparent 70%),
+    #070D0A !important;
+}
+
+/* Sol menyu — şəkildəki kimi tünd zümrüd-qara və incə yaşıl işıq axını */
+html[data-theme='dark'] .sidebar {
+  background:
+    radial-gradient(260px 220px at 75% 55%, rgba(16, 185, 129, .16), transparent 70%),
+    radial-gradient(220px 180px at 25% 88%, rgba(16, 185, 129, .12), transparent 72%),
+    linear-gradient(180deg, #08120E 0%, #0A1812 52%, #07100C 100%) !important;
+  border-right: 1px solid #162B22 !important;
+}
+
+html[data-theme='dark'] .sidebar .brand__name {
+  color: #FFFFFF !important;
+}
+
+html[data-theme='dark'] .sidebar .bizswitch__btn {
+  background: rgba(16, 185, 129, .08) !important;
+  border: 1px solid rgba(16, 185, 129, .22) !important;
+  border-radius: 12px !important;
+}
+
+html[data-theme='dark'] .sidebar .bizswitch__btn:hover {
+  background: rgba(16, 185, 129, .14) !important;
+  border-color: rgba(16, 185, 129, .36) !important;
+}
+
+html[data-theme='dark'] .sidebar .nav__item {
+  border-radius: 10px !important;
+  color: #9AB2A6 !important;
+}
+
+html[data-theme='dark'] .sidebar .nav__item:hover {
+  background: rgba(16, 185, 129, .08) !important;
+  color: #ECFDF5 !important;
+}
+
+html[data-theme='dark'] .sidebar .nav__item.is-active {
+  background: linear-gradient(90deg, rgba(16, 185, 129, .24) 0%, rgba(16, 185, 129, .08) 100%) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(16, 185, 129, .35) !important;
+  box-shadow: 0 0 20px -6px rgba(16, 185, 129, .35) !important;
+}
+
+html[data-theme='dark'] .sidebar .nav__item.is-active svg {
+  color: #34D399 !important;
+}
+
+/* Sol menyudakı "6" və "1" nişanları */
+html[data-theme='dark'] .sidebar .nav__badge:not(.nav__badge--soft) {
+  background: rgba(16, 185, 129, .18) !important;
+  color: #6EE7B7 !important;
+  border: 1px solid rgba(110, 231, 183, .28) !important;
+  border-radius: 999px !important;
+  padding: 2px 7px !important;
+}
+
+html[data-theme='dark'] .sidebar .nav__badge--soft {
+  background: #F59E0B !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+  padding: 2px 7px !important;
+  font-weight: 700 !important;
+}
+
+/* Yuxarı panel (Topbar) */
+html[data-theme='dark'] .topbar {
+  background: rgba(9, 16, 13, .82) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid #152820 !important;
+}
+
+/* Əsas Biznes Banneri (Hero) — dərin yaşıl qradiyent və işıq parıltısı */
+html[data-theme='dark'] .hero {
+  position: relative !important;
+  background:
+    radial-gradient(480px 180px at 78% 55%, rgba(16, 185, 129, .22), transparent 70%),
+    linear-gradient(110deg, #091812 0%, #0E291E 52%, #123627 100%) !important;
+  border: 1px solid rgba(16, 185, 129, .26) !important;
+  border-left: 3px solid #10B981 !important;
+  border-radius: 16px !important;
+  padding: 20px 22px !important;
+  box-shadow: 0 14px 34px -12px rgba(0, 0, 0, .8), 0 0 28px -14px rgba(16, 185, 129, .35) !important;
+}
+
+html[data-theme='dark'] .hero__text h2 {
+  color: #FFFFFF !important;
+  font-size: 18px !important;
+}
+
+html[data-theme='dark'] .hero__text p {
+  color: #B7CEC3 !important;
+}
+
+/* Banner düymələri */
+html[data-theme='dark'] .hero__actions .btn--primary {
+  background: rgba(16, 185, 129, .18) !important;
+  color: #6EE7B7 !important;
+  border: 1px solid rgba(16, 185, 129, .45) !important;
+  box-shadow: 0 0 18px -6px rgba(16, 185, 129, .45) !important;
+}
+
+html[data-theme='dark'] .hero__actions .btn--primary:hover {
+  background: rgba(16, 185, 129, .28) !important;
+  color: #FFFFFF !important;
+}
+
+html[data-theme='dark'] .hero__actions .btn:not(.btn--primary) {
+  background: rgba(10, 20, 16, .65) !important;
+  border: 1px solid rgba(255, 255, 255, .14) !important;
+  color: #E2ECE7 !important;
+}
+
+/* Kartlar və Statistika blokları — incə üst parıltı və dərin kölgə */
+html[data-theme='dark'] .card,
+html[data-theme='dark'] .stat {
+  position: relative !important;
+  background: linear-gradient(180deg, rgba(18, 32, 25, .92) 0%, rgba(12, 22, 17, .96) 100%) !important;
+  border: 1px solid #192E25 !important;
+  border-radius: 16px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .05),
+    0 12px 28px -12px rgba(0, 0, 0, .78) !important;
+}
+
+/* Ümumi qalıq borc kartı — isti kəhrəba parıltısı */
+html[data-theme='dark'] .stat--danger {
+  background:
+    radial-gradient(240px 120px at 82% 75%, rgba(245, 158, 11, .16), transparent 75%),
+    linear-gradient(180deg, rgba(24, 24, 17, .95) 0%, rgba(13, 21, 17, .98) 100%) !important;
+  border-color: rgba(245, 158, 11, .28) !important;
+}
+
+html[data-theme='dark'] .stat--danger .stat__value,
+html[data-theme='dark'] table.data td.num[data-label='QALIQ'],
+html[data-theme='dark'] .breakdown__minus {
+  color: #F59E0B !important;
+}
+
+html[data-theme='dark'] .stat__icon--danger,
+html[data-theme='dark'] .stat__icon--warn {
+  background: rgba(245, 158, 11, .14) !important;
+  color: #F59E0B !important;
+  border: 1px solid rgba(245, 158, 11, .28) !important;
+}
+
+/* Cədvəl və qrafik sütunları */
+html[data-theme='dark'] table.data thead th {
+  background: rgba(16, 29, 23, .85) !important;
+  border-bottom: 1px solid #1A3127 !important;
+}
+
+html[data-theme='dark'] .bars__bar {
+  background: linear-gradient(180deg, #34D399 0%, #059669 100%) !important;
+  box-shadow: 0 0 14px -3px rgba(16, 185, 129, .45) !important;
+}
+/* ==========================================================================
+   STATİSTİKA KARTLARI — İKON SOLDA, DALĞA PARILTI VƏ KƏHRƏBA VURĞU
+   ========================================================================== */
+
+html[data-theme='dark'] .grid--stats .stat {
+  position: relative !important;
+  overflow: hidden !important;
+  padding: 16px 18px !important;
+  border-radius: 16px !important;
+  background: linear-gradient(145deg, #0D1914 0%, #09110E 70%, #070C0A 100%) !important;
+  border: 1px solid rgba(52, 211, 153, .14) !important;
+}
+
+/* Kartın yuxarı başında ikon + başlıq yanaşı, rahat düzülüşdə */
+html[data-theme='dark'] .grid--stats .stat__top {
+  display: flex !important;
+  align-items: center !important;
+  gap: 11px !important;
+  margin-bottom: 6px !important;
+}
+
+html[data-theme='dark'] .grid--stats .stat__icon {
+  order: -1 !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 999px !important;
+  background: rgba(16, 185, 129, .14) !important;
+  color: #34D399 !important;
+  border: 1px solid rgba(52, 211, 153, .26) !important;
+  box-shadow: 0 0 18px rgba(16, 185, 129, .22) !important;
+}
+
+html[data-theme='dark'] .grid--stats .stat__label {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #DCE9E2 !important;
+}
+
+/* Sağ aşağı küncdə yalnız yumşaq yaşıl işıq parıltısı (xətsiz) */
+html[data-theme='dark'] .grid--stats .stat:not(.stat--danger)::after {
+  content: '' !important;
+  position: absolute !important;
+  right: -24px !important;
+  bottom: -28px !important;
+  width: 170px !important;
+  height: 95px !important;
+  pointer-events: none !important;
+  background: radial-gradient(circle at 75% 75%, rgba(52, 211, 153, .22), transparent 70%) !important;
+  filter: blur(8px) !important;
+}
+
+/* 4-cü kartda yalnız yumşaq kəhrəba işıq parıltısı (xətsiz) */
+html[data-theme='dark'] .grid--stats .stat--danger::after {
+  content: '' !important;
+  position: absolute !important;
+  right: -24px !important;
+  bottom: -28px !important;
+  width: 175px !important;
+  height: 98px !important;
+  pointer-events: none !important;
+  background: radial-gradient(circle at 75% 75%, rgba(245, 158, 11, .24), transparent 70%) !important;
+  filter: blur(8px) !important;
+}
+/* "Bu ay ödənilib" rəqəmi — incə yaşıl-nanə ton */
+html[data-theme='dark'] .grid--stats .stat:nth-child(3) .stat__value {
+  color: #86E5C2 !important;
+}
+
+/* 4-cü kart ("Ümumi qalıq borc") — isti kəhrəba-qızılı parıltı və dalğa */
+html[data-theme='dark'] .grid--stats .stat--danger {
+  background: linear-gradient(145deg, #17160F 0%, #10120D 68%, #090C0A 100%) !important;
+  border: 1px solid rgba(245, 158, 11, .26) !important;
+}
+
+html[data-theme='dark'] .grid--stats .stat--danger .stat__icon {
+  background: rgba(245, 158, 11, .16) !important;
+  color: #FBBF24 !important;
+  border: 1px solid rgba(245, 158, 11, .35) !important;
+  box-shadow: 0 0 20px rgba(245, 158, 11, .26) !important;
+}
+
+html[data-theme='dark'] .grid--stats .stat--danger .stat__value {
+  color: #F59E0B !important;
+}
+/* ==========================================================================
+   AĞ / KREM REJİM — STATİSTİKA KARTLARI (İKON SOLDA + YUMŞAQ İŞIQ PARILTI)
+   ========================================================================== */
+
+html[data-theme='light'] .grid--stats .stat {
+  position: relative !important;
+  overflow: hidden !important;
+  padding: 16px 18px !important;
+  border-radius: 16px !important;
+  background: linear-gradient(145deg, #FFFFFF 0%, #FAF8F4 68%, #F4F7F5 100%) !important;
+  border: 1px solid #E2E7E4 !important;
+}
+
+html[data-theme='light'] .grid--stats .stat__top {
+  display: flex !important;
+  align-items: center !important;
+  gap: 11px !important;
+  margin-bottom: 6px !important;
+}
+
+html[data-theme='light'] .grid--stats .stat__icon {
+  order: -1 !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 999px !important;
+  background: #E6F0EC !important;
+  color: #1B4332 !important;
+  border: 1px solid #C5DDD2 !important;
+}
+
+html[data-theme='light'] .grid--stats .stat__label {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #132A20 !important;
+}
+
+/* Sağ aşağı küncdə xətsiz yumşaq zümrüd parıltısı (ilk 3 kart) */
+html[data-theme='light'] .grid--stats .stat:not(.stat--danger)::after {
+  content: '' !important;
+  position: absolute !important;
+  right: -24px !important;
+  bottom: -28px !important;
+  width: 175px !important;
+  height: 95px !important;
+  pointer-events: none !important;
+  background: radial-gradient(circle at 75% 75%, rgba(27, 67, 50, .14), transparent 72%) !important;
+  filter: blur(8px) !important;
+}
+
+/* 4-cü kart ("Ümumi qalıq borc") — xətsiz yumşaq kəhrəba parıltısı */
+html[data-theme='light'] .grid--stats .stat--danger {
+  background: linear-gradient(145deg, #FFFDF9 0%, #FFF8EE 68%, #FDF2E2 100%) !important;
+  border: 1px solid #F2D6AD !important;
+}
+
+html[data-theme='light'] .grid--stats .stat--danger .stat__icon {
+  background: #FEF3C7 !important;
+  color: #D97706 !important;
+  border: 1px solid #F5D08A !important;
+}
+
+html[data-theme='light'] .grid--stats .stat--danger .stat__value {
+  color: #D97706 !important;
+}
+
+html[data-theme='light'] .grid--stats .stat--danger::after {
+  content: '' !important;
+  position: absolute !important;
+  right: -24px !important;
+  bottom: -28px !important;
+  width: 175px !important;
+  height: 98px !important;
+  pointer-events: none !important;
+  background: radial-gradient(circle at 75% 75%, rgba(217, 119, 6, .18), transparent 72%) !important;
+  filter: blur(8px) !important;
+}
+/* ==========================================================================
+   AĞ / KREM REJİM — SOL PANEL VƏ SALON BANNERİNƏ KÖLGƏ + İŞIQ AXINI
+   ========================================================================== */
+
+/* Sol panel: dərin meşə yaşılı + sağa/içəriyə kölgə + yaşıl/kəhrəba işıq parıltısı */
+html[data-theme='light'] .sidebar {
+  position: relative !important;
+  overflow-x: hidden !important;
+  background:
+    radial-gradient(280px 240px at 82% 54%, rgba(64, 145, 108, .34), transparent 72%),
+    radial-gradient(240px 210px at 20% 88%, rgba(217, 119, 6, .16), transparent 72%),
+    linear-gradient(180deg, #163829 0%, #1B4332 52%, #10291E 100%) !important;
+  border-right: 1px solid #122E22 !important;
+  box-shadow:
+    12px 0 32px -12px rgba(19, 42, 32, .28),
+    inset -12px 0 24px -18px rgba(0, 0, 0, .45) !important;
+}
+
+/* Salon banneri: soldan kölgə + zümrüd-kəhrəba rəng axını və işıq */
+html[data-theme='light'] .hero {
+  position: relative !important;
+  overflow: hidden !important;
+  background:
+    radial-gradient(460px 190px at 76% 52%, rgba(82, 183, 136, .34), transparent 72%),
+    radial-gradient(260px 150px at 92% 85%, rgba(217, 119, 6, .20), transparent 72%),
+    linear-gradient(105deg, #102A1F 0%, #173B2C 48%, #22543E 100%) !important;
+  border: 1px solid rgba(82, 183, 136, .32) !important;
+  border-left: 4px solid #52B788 !important;
+  box-shadow:
+    -10px 14px 28px -12px rgba(16, 42, 31, .34),
+    inset 18px 0 26px -18px rgba(0, 0, 0, .55),
+    0 10px 26px -10px rgba(19, 42, 32, .22) !important;
+}
+
+/* Bannerin sol tərəfindən mətnlərə doğru yumşaq kölgə keçidi */
+html[data-theme='light'] .hero::before {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 auto 0 0 !important;
+  width: 140px !important;
+  pointer-events: none !important;
+  background: linear-gradient(90deg, rgba(6, 17, 12, .42) 0%, transparent 100%) !important;
+}
+
+html[data-theme='light'] .hero__text,
+html[data-theme='light'] .hero__actions {
+  position: relative !important;
+  z-index: 1 !important;
+}
+html[data-theme='light'] .sidebar .nav__item.is-active {
+  background: rgba(212, 226, 218, .18) !important;
+  color: #DCE9E2 !important;
+  border: 1px solid rgba(212, 226, 218, .26) !important;
+  font-weight: 700 !important;
+}
+
+html[data-theme='light'] .sidebar .nav__item.is-active svg {
+  color: #DCE9E2 !important;
+}
+
+html[data-theme='light'] .sidebar .nav__item.is-active svg {
+  color: #DCE9E2 !important;
+}
+/* ==========================================================================
+   "SALON / SAHİBKAR" MƏTNİNİN SOL BOŞLUĞUNU DÜZLƏNDİRMƏK
+   ========================================================================== */
+
+html[data-theme='light'] .sidebar .bizswitch__btn,
+html[data-theme='dark'] .sidebar .bizswitch__btn {
+  padding: 10px 14px 10px 16px !important;
+  gap: 0 !important;
+}
+
+html[data-theme='light'] .sidebar .bizswitch__text,
+html[data-theme='dark'] .sidebar .bizswitch__text {
+  padding-left: 2px !important;
+}
+/* ==========================================================================
+   HƏR İKİ REJİMDƏ (LIGHT + DARK) "S" AVATARINI GİZLƏ VƏ BOŞLUĞU DÜZLƏ
+   ========================================================================== */
+
+html[data-theme='light'] .sidebar .bizswitch__btn .avatar--sq,
+html[data-theme='dark'] .sidebar .bizswitch__btn .avatar--sq,
+.sidebar .bizswitch__btn .avatar--sq {
+  display: none !important;
+}
+
+html[data-theme='light'] .sidebar .bizswitch__btn,
+html[data-theme='dark'] .sidebar .bizswitch__btn {
+  padding: 10px 14px 10px 16px !important;
+  gap: 0 !important;
+}
+
+html[data-theme='light'] .sidebar .bizswitch__text,
+html[data-theme='dark'] .sidebar .bizswitch__text {
+  padding-left: 2px !important;
+}
+/* ==========================================================================
+   MENYU NİŞANLARI — YALNIZ GÖRÜNƏN (hidden OLMAYAN) NİŞANLARI KVADRAT ET
+   ========================================================================== */
+
+html[data-theme='dark'] .sidebar .nav__item .nav__badge:not([hidden]),
+html[data-theme='light'] .sidebar .nav__item .nav__badge:not([hidden]),
+.sidebar a .nav__badge:not([hidden]),
+.sidebar button .nav__badge:not([hidden]) {
+  border-radius: 6px !important;
+  -webkit-border-radius: 6px !important;
+  min-width: 22px !important;
+  height: 20px !important;
+  padding: 0 6px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+}
+/* ==========================================================================
+   KÖMƏKÇİ CHATBOT — QRADİYENT, YUMŞAQ İŞIQ PARILTI VƏ VURĞULAR (LIGHT + DARK)
+   ========================================================================== */
+
+/* Ümumi pəncərə və dərinlik */
+.chat__panel {
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 18px !important;
+}
+
+/* Yuxarı başlıq (Köməkçi): zümrüd-meşə qradiyenti və sağda işıq parıltısı */
+html[data-theme='light'] .chat__head {
+  position: relative !important;
+  background:
+    radial-gradient(240px 110px at 85% 25%, rgba(82, 183, 136, .34), transparent 72%),
+    linear-gradient(115deg, #102A1F 0%, #1B4332 58%, #255943 100%) !important;
+  border-bottom: 1px solid rgba(82, 183, 136, .25) !important;
+}
+
+html[data-theme='dark'] .chat__head {
+  position: relative !important;
+  background:
+    radial-gradient(240px 110px at 85% 25%, rgba(16, 185, 129, .28), transparent 72%),
+    linear-gradient(115deg, #08130E 0%, #0E291E 58%, #143829 100%) !important;
+  border-bottom: 1px solid rgba(16, 185, 129, .24) !important;
+}
+
+.chat__avatar {
+  background: rgba(16, 185, 129, .22) !important;
+  border: 1px solid rgba(110, 231, 183, .35) !important;
+  box-shadow: 0 0 16px rgba(16, 185, 129, .25) !important;
+}
+
+/* Mesaj sahəsi (chat__log): yumşaq işıq axını olan səth */
+html[data-theme='light'] .chat__log {
+  background:
+    radial-gradient(320px 200px at 85% 18%, rgba(27, 67, 50, .09), transparent 72%),
+    radial-gradient(260px 180px at 18% 82%, rgba(217, 119, 6, .08), transparent 72%),
+    linear-gradient(180deg, #FAF8F5 0%, #F3F6F4 100%) !important;
+}
+
+html[data-theme='dark'] .chat__log {
+  background:
+    radial-gradient(320px 200px at 82% 20%, rgba(16, 185, 129, .14), transparent 72%),
+    radial-gradient(260px 180px at 20% 85%, rgba(245, 158, 11, .09), transparent 72%),
+    linear-gradient(180deg, #09110E 0%, #0C1813 100%) !important;
+}
+
+/* Bot mesajları: təmiz kart səthi və incə sərhəd */
+html[data-theme='light'] .chat__msg--bot {
+  background: rgba(255, 255, 255, .94) !important;
+  border: 1px solid #DCE5E0 !important;
+  box-shadow: 0 6px 18px -10px rgba(19, 42, 32, .16) !important;
+}
+
+html[data-theme='dark'] .chat__msg--bot {
+  background: linear-gradient(160deg, rgba(18, 32, 25, .95) 0%, rgba(12, 22, 17, .98) 100%) !important;
+  border: 1px solid #1C3429 !important;
+  color: #D7E5DE !important;
+  box-shadow: 0 8px 22px -12px rgba(0, 0, 0, .75) !important;
+}
+
+/* İstifadəçi mesajı ("İşçi əlavə et"): zümrüd qradiyent və işıq parıltısı */
+html[data-theme='light'] .chat__msg--user {
+  background: linear-gradient(135deg, #143326 0%, #1B4332 55%, #266148 100%) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(82, 183, 136, .35) !important;
+  box-shadow: 0 8px 20px -8px rgba(27, 67, 50, .42) !important;
+}
+
+html[data-theme='dark'] .chat__msg--user {
+  background: linear-gradient(135deg, #0D291E 0%, #143B2C 55%, #1B4F3B 100%) !important;
+  color: #ECFDF5 !important;
+  border: 1px solid rgba(52, 211, 153, .36) !important;
+  box-shadow: 0 8px 22px -8px rgba(16, 185, 129, .32) !important;
+}
+
+/* Sürətli sual düymələri (chips) */
+html[data-theme='light'] .chat__suggest {
+  background: #FAF8F5 !important;
+  border-top: 1px solid #E6E1D8 !important;
+  padding-bottom: 6px !important;
+}
+
+html[data-theme='dark'] .chat__suggest {
+  background: #0A130F !important;
+  border-top: 1px solid #182D24 !important;
+  padding-bottom: 6px !important;
+}
+
+html[data-theme='light'] .chat__suggest button {
+  background: #FFFFFF !important;
+  border: 1px solid #D5DFD9 !important;
+  color: #1B4332 !important;
+}
+
+html[data-theme='light'] .chat__suggest button:hover {
+  background: #E6F0EC !important;
+  border-color: #1B4332 !important;
+}
+
+html[data-theme='dark'] .chat__suggest button {
+  background: #101E18 !important;
+  border: 1px solid #1F392E !important;
+  color: #C7DBD1 !important;
+}
+
+html[data-theme='dark'] .chat__suggest button:hover {
+  background: rgba(16, 185, 129, .16) !important;
+  border-color: rgba(52, 211, 153, .45) !important;
+  color: #FFFFFF !important;
+}
+
+/* Aşağı yazışma paneli və göndər düyməsi */
+html[data-theme='light'] .chat__form {
+  background: #FAF8F5 !important;
+  border-top: 1px solid #E6E1D8 !important;
+}
+
+html[data-theme='dark'] .chat__form {
+  background: #09110E !important;
+  border-top: 1px solid #182D24 !important;
+}
+
+.chat__send {
+  background: linear-gradient(145deg, #F59E0B 0%, #D97706 100%) !important;
+  color: #090E0C !important;
+  box-shadow: 0 6px 16px -6px rgba(217, 119, 6, .55) !important;
+}
+
+.chat__send:hover {
+  filter: brightness(1.06) !important;
+}
+/* ==========================================================================
+   .chat__avatar DAXİLİNDƏKİ İKONU ROBOT İKONU İLƏ ƏVƏZ ETMƏK (SİRİF/JS-SİZ)
+   ========================================================================== */
+
+/* Köhnə SVG / mətn ikonunu gizlət */
+.chat__avatar > svg,
+.chat__avatar > span,
+.chat__avatar > i {
+  display: none !important;
+}
+
+/* Yerində robot ikonu göstər */
+.chat__avatar::before {
+  content: '' !important;
+  width: 19px !important;
+  height: 19px !important;
+  display: block !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: contain !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ECFDF5' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2v3'/%3E%3Ccircle cx='12' cy='2' r='1' fill='%23ECFDF5' stroke='none'/%3E%3Crect x='4' y='5' width='16' height='14' rx='4'/%3E%3Ccircle cx='9.2' cy='11.5' r='1.3' fill='%23ECFDF5' stroke='none'/%3E%3Ccircle cx='14.8' cy='11.5' r='1.3' fill='%23ECFDF5' stroke='none'/%3E%3Cpath d='M8.5 15.5c1 .9 2.2 1.3 3.5 1.3s2.5-.4 3.5-1.3'/%3E%3Cpath d='M2 10.5h2M20 10.5h2'/%3E%3C/svg%3E") !important;
+}
+/* ==========================================================================
+   CƏDVƏL SƏTİRLƏRİNDƏKİ BAŞ HƏRF AVATARLARINI ("NQ") GİZLƏ (LIGHT + DARK)
+   ========================================================================== */
+
+html[data-theme='dark'] table.data .cell-name .avatar,
+html[data-theme='light'] table.data .cell-name .avatar,
+table.data .cell-name .avatar {
+  display: none !important;
+}
+/* ==========================================================================
+   "BİZNESLƏRİM" SİYAHISINDA "SALON" AVATARINI ("S") GİZLƏ (LIGHT + DARK)
+   ========================================================================== */
+
+html[data-theme='dark'] .list-row .avatar,
+html[data-theme='light'] .list-row .avatar,
+.list-row .avatar {
+  display: none !important;
+}
+
+html[data-theme='dark'] .list-row,
+html[data-theme='light'] .list-row {
+  padding-left: 18px !important;
+  gap: 0 !important;
+}
