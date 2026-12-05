@@ -2846,3 +2846,35 @@ html[data-theme='light'] .list-row {
   padding-left: 18px !important;
   gap: 0 !important;
 }
+/* ==========================================================================
+   MOBİL GÖRÜNÜŞ — AĞ/KREM REJİMDƏ İLK AÇILIŞDA BOŞ YER / SCROLL DÜZƏLİŞİ
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  html,
+  body {
+    max-width: 100% !important;
+    overflow-x: clip !important;
+  }
+
+  /* overflow: hidden yerinə clip — sticky/header elementlərinin kəsilməsinin qarşısını alır */
+  .app,
+  .shell,
+  .main,
+  .content,
+  .page,
+  .view,
+  [class*='view'] {
+    overflow-x: clip !important;
+  }
+
+  /* Gündüz rejimində yuxarı hissənin ilk anda görünməsini təmin et */
+  html[data-theme='light'] .topbar,
+  html[data-theme='light'] .page-head,
+  html[data-theme='light'] .stats-grid,
+  html[data-theme='light'] .stat-card {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+  }
+}
