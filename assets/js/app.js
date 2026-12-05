@@ -1,4 +1,4 @@
-import { $, $$, toast, emptyState, initialsOf } from './lib/dom.js';
+import { $, $$, toast, emptyState, initialsOf, icon } from './lib/dom.js';
 import {
   getClient,
   getSession,
@@ -14,6 +14,7 @@ import {
   listNotes,
   listActivity,
   summarize,
+  listBlockedBusinesses,
   friendlyError
 } from './lib/store.js';
 import { initAuth, showAuth } from './auth.js';
@@ -32,6 +33,8 @@ import renderSettings from './ui/views/settings.js';
 import renderProfile from './ui/views/profile.js';
 import renderHelp from './ui/views/help.js';
 import renderJournal from './ui/views/journal.js';
+import renderTax from './ui/views/tax.js';
+import { mountChatbot } from './lib/chatbot.js';
 import renderNotifications, {
   renderNotificationsPopover,
   updateNotificationBadges
@@ -54,13 +57,16 @@ export const state = {
   activity: [],
   summary: null,
   loadedAt: null,
-  fromCache: false
+  fromCache: false,
+  taxMode: false,
+  blockedBusinesses: []
 };
 
 const STORE_KEY = 'rahathesab.biz';
 const THEME_KEY = 'rahathesab.theme';
 const VIEW_KEY = 'rahathesab.view';
 const CACHE_PREFIX = 'rahathesab.cache.v2.';
+const TAX_KEY = 'rahathesab.taxmode';
 
 const VIEWS = {
   dashboard: { title: 'İcmal', subtitle: 'Biznesin qısa mənzərəsi', render: renderDashboard, roles: ['owner', 'employee'] },
@@ -74,6 +80,7 @@ const VIEWS = {
   notes: { title: 'Qeydlər', subtitle: 'Tapşırıqlar və xatırlatmalar', render: renderNotes, roles: ['owner'] },
   reports: { title: 'Hesabatlar', subtitle: 'Aylıq dinamika və yekunlar', render: renderReports, roles: ['owner'] },
   journal: { title: 'Jurnal', subtitle: 'Bütün əməliyyatlar xronologiyada', render: renderJournal, roles: ['owner'] },
+  tax: { title: 'Vergi hesablayıcısı', subtitle: 'Əmək haqqı vergiləri — 2026', render: renderTax, roles: ['owner'] },
   settings: { title: 'Tənzimləmələr', subtitle: 'Biznes profili və hesab', render: renderSettings, roles: ['owner'] },
   profile: { title: 'Şəxsi kabinet', subtitle: 'Maaş, ödənişlər və qalıq', render: renderProfile, roles: ['owner', 'employee'] },
   help: { title: 'Kömək', subtitle: 'Qısa izahlar', render: renderHelp, roles: ['owner', 'employee'] }
@@ -105,6 +112,9 @@ export async function boot() {
     showFatal(err);
     return;
   }
+
+  state.taxMode = readStored(TAX_KEY) === '1';
+  syncViewportHeight();
 
   initAuth(async (session) => {
     await startApp(session);
@@ -286,6 +296,46 @@ function syncIdle() {
   syncSet('ok', 'Hazır');
 }
 
+/**
+ * Mobil klaviatura düzəlişi.
+ * iOS/Android-də klaviatura açılanda layout viewport dəyişmir, fixed elementlər
+ * ekranın altında qalır. visualViewport.height ilə CSS dəyişənini yeniləyirik
+ * ki, modallar və chatbot görünən sahəyə sığsın.
+ */
+function syncViewportHeight() {
+  const vv = window.visualViewport;
+  const apply = () => {
+    if (vv && vv.height) {
+      document.documentElement.style.setProperty('--app-vh', Math.round(vv.height) + 'px');
+    } else {
+      document.documentElement.style.setProperty('--app-vh', window.innerHeight + 'px');
+    }
+  };
+  apply();
+  if (vv) {
+    vv.addEventListener('resize', apply);
+    vv.addEventListener('scroll', apply);
+  }
+  window.addEventListener('orientationchange', () => setTimeout(apply, 250));
+}
+
+/**
+ * Fokus olunan sahəni modal daxilində görünən sahəyə sürüşdürür.
+ * Mobil klaviatura açılanda son sahələrin gizli qalmasının qarşısını alır.
+ */
+export function ensureFieldVisible(field) {
+  if (!field || typeof field.scrollIntoView !== 'function') return;
+  const isMobile = window.matchMedia('(max-width: 980px)').matches;
+  if (!isMobile) return;
+  setTimeout(() => {
+    try {
+      field.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    } catch {
+      field.scrollIntoView();
+    }
+  }, 260);
+}
+
 /* ------------------------------------------------------------------ start */
 
 function safeInitialView() {
@@ -454,9 +504,45 @@ function showApp() {
   setText('#user-avatar', initialsOf(name));
 
   renderSpaceHeader();
+  renderBusinessStateBanner();
   applyRoleVisibility();
   bindShell();
   updateNotificationBadges(viewContext());
+  mountChatbot();
+}
+
+/**
+ * Admin tərəfindən dayandırılmış/bağlanmış biznes üçün yuxarı xəbərdarlıq.
+ * Yazma əməliyyatları bazada RLS ilə artıq bağlanıb — bu yalnız izahatdır.
+ */
+function renderBusinessStateBanner() {
+  const el = $('#bizstate-banner');
+  if (!el) return;
+
+  const space = activeSpace();
+  const status = space?.business?.status || 'active';
+
+  if (!space || status === 'active') {
+    el.hidden = true;
+    el.className = 'bizstate';
+    el.innerHTML = '';
+    document.body.classList.remove('is-readonly');
+    return;
+  }
+
+  const isClosed = status === 'closed';
+  el.className = `bizstate bizstate--${isClosed ? 'closed' : 'suspended'}`;
+  el.innerHTML = `
+    ${icon(isClosed ? 'i-lock' : 'i-alert', 17)}
+    <span>
+      <strong>${isClosed ? 'Bu biznes bağlanıb' : 'Bu biznes dayandırılıb'}</strong>
+      ${isClosed
+        ? 'Məlumatları yalnız oxuya bilərsiniz. Yeni yazılış, ödəniş və dəyişiklik mümkün deyil. Sual üçün platforma dəstəyi ilə əlaqə saxlayın.'
+        : 'Yeni yazılış və ödənişlər müvəqqəti dayandırılıb. Mövcud məlumatları görə bilərsiniz. Ödəniş məsələsi üçün dəstək ilə əlaqə saxlayın.'}
+    </span>
+  `;
+  el.hidden = false;
+  document.body.classList.add('is-readonly');
 }
 
 function setText(selector, value) {
@@ -775,11 +861,20 @@ export function viewContext() {
     activity: state.activity,
     summary: state.summary,
     currency: currencyOf(),
+    profile: state.profile,
+    taxMode: state.taxMode,
+    setTaxMode,
     navigate,
     rerender,
     refresh: refreshAndRender,
     reloadSpaces
   };
+}
+
+export function setTaxMode(enabled) {
+  state.taxMode = !!enabled;
+  writeStored(TAX_KEY, state.taxMode ? '1' : null);
+  rerender();
 }
 
 export async function refreshAndRender(options = {}) {

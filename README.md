@@ -201,3 +201,155 @@ python3 -m http.server 3100   # sonra /qa/harness.html açın
 
 ## Lisenziya
 MIT
+
+---
+
+## v2.2 — Admin panel, vergi, chatbot (yeni)
+
+### 1. Admin panel (`/admin.html`)
+İstifadəçi interfeysində **heç bir keçid yoxdur** — yalnız URL ilə açılır.
+Ayrıca səhifə, ayrıca CSS/JS, `noindex` meta ilə.
+
+- **Giriş**: `ad: sahibkarliq` · `şifrə: 0618`
+  - Şifrə bazada **bcrypt hash** kimi saxlanılır (açıq mətn deyil)
+  - Token 8 saat etibarlıdır, `sessionStorage`-da saxlanılır
+  - Brute-force qorunması: 10 dəqiqədə 10 uğursuz cəhd → müvəqqəti kilid
+  - Bütün cəhdlər `admin_login_attempts` cədvəlinə yazılır
+- **Bütün istifadəçilərin biznesləri** bir cədvəldə: sahibkar adı/e-poçtu,
+  işçi sayı, ödəniş cəmi, status
+- **Əməliyyatlar**: Dayandır · Aktiv et · Bağla · **Həmişəlik sil**
+- **Detallı baxış** (6 tab): Məlumat · İşçilər · Ödənişlər · Davamiyyət ·
+  Məzuniyyət · Qeydlər
+- **Audit jurnalı** — hər admin əməliyyatı qeyd olunur
+- Statistika: biznes sayı, aktiv/dayandırılmış/bağlanmış, istifadəçi, işçi,
+  ödənişlər məbləği, davamiyyət
+
+**Statusların istifadəçiyə təsiri** (bazada RLS ilə təmin olunur):
+
+| Status | Oxuma | Yazma | İnterfeys |
+| --- | --- | --- | --- |
+| `active` | ✅ | ✅ | normal |
+| `suspended` | ✅ | ❌ | sarı xəbərdarlıq banneri |
+| `closed` | ✅ | ❌ | qırmızı blok bannerı |
+
+> Yəni ödəniş etməyən biznesin hesabı **bağlanır**: məlumat görünür, amma
+> heç bir yazılış (ödəniş, işçi, davamiyyət) mümkün olmur.
+
+### 2. Vergi hesablayıcısı (`Vergi hesablayıcısı` bölməsi)
+Azərbaycan Vergi Məcəlləsinin **2026-cı ildən qüvvədə olan** dərəcələri ilə.
+
+- İki rejim: **Bruttodan** (maaş → net) və **Xalisdan** (net → brutto)
+- İllər: 2026 / 2027 / 2028 (mərhələli gəlir vergisi)
+- Sektorlar: qeyri-neft/qaz **özəl** və **dövlət**
+- Ayrı-ayrı göstərilir: gəlir vergisi (FŞGV), DSMF (işçi + işəgötürən),
+  işsizlikdən sığorta, icbari tibbi sığorta, net, işəgötürən xərci
+- **Əməkhaqqı cədvəlinə tətbiq**: «vergi ilə / vergisiz» düyməsi ilə
+  cədvəldə Brutto · Vergi · Net sütunları açılır (yalnız görünüş)
+- Hesablaşma vərəqəsinə də vergi bloku əlavə olunur
+
+**Dərəcələr (2026, özəl sektor):**
+
+| Aylıq gəlir | Gəlir vergisi |
+| --- | --- |
+| 0 – 200 ₼ | 0% (güzəşt) |
+| 200 – 2 500 ₼ | 3% (2027: 5%, 2028: 7%) |
+| 2 500 – 8 000 ₼ | 10% |
+| 8 000 ₼-dən yuxarı | 14% |
+
+DSMF işçi 3%/10% · işəgötürən 22%/15%/11% · işsizlik 0.5%+0.5% ·
+İTS 2%/0.5% (2 500 ₼ həddi).
+
+Hesablamalar rəsmi nümunələrlə **hərfi-hərfinə** yoxlanılıb
+(1500 ₼ → net 1287.50 ₼; 9000 ₼ → net 7221.50 ₼).
+
+### 3. Chatbot (keyword-based, 30 sual)
+Sağ aşağı küncdəki düymə ilə açılır. Xarici API/AI istifadə etmir — tam
+JavaScript, oflayn işləyir.
+
+- 30 niyyət (intent), hər biri üçün sinonim açar sözlər + çəki (weight)
+- Azərbaycan hərflərinin normallaşdırılması (ə→e, ş→s, ğ→g, ı→i ...)
+- Cavab tapılmasa: təklif düymələri göstərilir (fallback)
+- Mövzular: başlanğıc, qeydiyyat, giriş, şifrə, biznes, keçid, işçi,
+  kod, ödəniş, qalıq, əməkhaqqı, hesablaşma vərəqəsi, davamiyyət,
+  məzuniyyət, bildiriş, hesabat, jurnal, qeydlər, vergi (4 mövzu),
+  mobil, təhlükəsizlik
+
+### 4. Mobil klaviatura düzəlişi
+Əsas problem: iOS/Android-də klaviatura açılanda `position: fixed`
+modallar ekranın altında qalır, sahə görünmür.
+
+Həll:
+- `visualViewport.height` → CSS `--app-vh` dəyişəni (canlı sinxron)
+- `.modal-root` hündürlüyü görünən sahəyə bərabərləşdirilir
+- Fokuslanan sahə `scrollIntoView({ block:'center' })` ilə mərkəzə çəkilir
+- Modal altlığı (`modal__foot`) `sticky` — düymələr həmişə görünür
+- `scroll-padding-bottom: 55%` — son sahələr klaviatura altında qalmır
+- Bütün mobil sahələrdə `font-size: 16px` (iOS avtomatik zoom-unun qarşısı)
+- `safe-area-inset-bottom` dəstəyi (iPhone notch)
+
+### 5. Mobil sadələşdirmə
+- Cədvəllər `< 700px`-də kart görünüşünə keçir
+- Toxunma hədəfləri ≥ 42–44 px
+- Toolbar düymələrində mətn gizlədilərək yalnız ikon qalır
+- Chatbot düyməsi toast-ların üstündə yerləşdirilib
+- Segmented düymələr tam en götürür
+
+---
+
+## Quraşdırma (vacib!)
+
+### 1. Baza sxemi
+Supabase → SQL Editor:
+```sql
+-- birinci dəfə
+-- supabase/schema.sql   (mövcud sxem)
+
+-- sonra (admin panel üçün) — İDEMPOTENT, təkrar işə salmaq təhlükəsizdir
+-- supabase/admin.sql
+```
+
+`admin.sql` bunları yaradır:
+- `businesses.status` sütunu + indeks + CHECK
+- `admin_users`, `admin_sessions`, `admin_login_attempts`, `admin_audit`
+- Default admin `sahibkarliq` / `0618` (bcrypt hash)
+- RPC-lər: `admin_login`, `admin_logout`, `admin_stats`,
+  `admin_list_businesses`, `admin_list_users`, `admin_business_detail`,
+  `admin_set_business_status`, `admin_delete_business`, `admin_audit_log`,
+  `session_blocked_businesses`
+- RLS yeniləməsi: bloklanmış biznesdə oxuma ✅ / yazma ❌
+
+### 2. Build
+```bash
+npm run build   # dist/ yarat (index.html + admin.html)
+npm run preview # port 3000
+```
+
+### 3. QA
+`qa/harness.html` — 50+ yoxlama:
+- 26 görünüş (owner/işçi/boş, o cümlədən vergi rejimi)
+- 14 modal forma (hesablaşma vərəqəsi vergi ilə)
+- Chatbot: 30/30 niyyət + 10 real sual + fallback + AZ hərfləri
+- Vergi: 8 rəsmi nümunə + tərs hesablama + sərhəd halları
+- Bildiriş məntiqi, jurnal
+
+```bash
+python3 -m http.server 3100 --directory .   # /qa/harness.html
+```
+
+### 4. Admin SQL testləri
+`PGlite` (real Postgres/WASM) üzərində **22 funksional test** keçdi:
+giriş, səhv şifrə, brute-force kilidi, token yoxlaması, status dəyişmə,
+RLS (oxuma/yazma), cascade silmə, audit, logout.
+
+---
+
+## Fayl strukturu (yeni hissələr)
+```
+admin.html                    # admin panel səhifəsi (noindex)
+assets/css/admin.css          # admin stilləri (ayrıca dizayn sistemi)
+assets/js/admin.js            # admin məntiqi (RPC + UI)
+assets/js/lib/tax.js          # vergi hesablamaları (AZ 2026-2028)
+assets/js/lib/chatbot.js      # keyword-based chatbot (30 niyyət)
+assets/js/ui/views/tax.js     # vergi hesablayıcı görünüşü
+supabase/admin.sql            # admin sxemi + RPC + RLS
+```

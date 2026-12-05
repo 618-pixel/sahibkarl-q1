@@ -188,10 +188,11 @@ const views = await Promise.all([
   import('../assets/js/ui/views/help.js'),
   import('../assets/js/ui/views/journal.js'),
   import('../assets/js/ui/views/notifications.js'),
-  import('../assets/js/ui/forms.js')
+  import('../assets/js/ui/forms.js'),
+  import('../assets/js/ui/views/tax.js')
 ]);
 
-const [dashboard, employeesView, payrollV, paymentsV, worklogV, leavesV, notesV, reportsV, settingsV, profileV, helpV, journalV, notificationsV, forms] = views;
+const [dashboard, employeesView, payrollV, paymentsV, worklogV, leavesV, notesV, reportsV, settingsV, profileV, helpV, journalV, notificationsV, forms, taxV] = views;
 
 const root = document.getElementById('view-root');
 const ctxOf = (role, employee = null) => ({
@@ -237,7 +238,10 @@ const cases = [
   ['profile (owner)', () => profileV.default(root, ctxOf('owner'))],
   ['profile (employee)', () => profileV.default(root, ctxOf('employee', employees[0]))],
   ['help (owner)', () => helpV.default(root, ctxOf('owner'))],
-  ['help (employee)', () => helpV.default(root, ctxOf('employee', employees[0]))]
+  ['help (employee)', () => helpV.default(root, ctxOf('employee', employees[0]))],
+  ['vergi hesablayıcısı', () => taxV.default(root, ctxOf('owner'))],
+  ['payroll (vergi rejimi)', () => payrollV.default(root, { ...ctxOf('owner'), taxMode: true, setTaxMode: () => {} })],
+  ['payslip (vergi ilə)', () => forms.openPayslipModal({ employee: employees[0], payments, balances, currency: 'AZN', period: month(0), business, taxMode: true, taxYear: 2026 })]
 ];
 
 const emptyCtx = () => {
@@ -386,6 +390,120 @@ try {
 } catch (err) {
   fail++;
   log(`ERROR jurnal: ${err.message}`);
+}
+
+// ---------------------------------------------------------------------------
+// Chatbot testləri: 30 niyyət + hər biri üçün cavab + fallback
+// ---------------------------------------------------------------------------
+try {
+  const bot = await import('../assets/js/lib/chatbot.js');
+
+  if (bot.INTENT_COUNT !== 30) throw new Error(`niyyət sayı 30 deyil: ${bot.INTENT_COUNT}`);
+
+  const intents = bot.allIntents();
+  if (intents.length !== 30) throw new Error(`allIntents ${intents.length} qaytardı`);
+
+  // Hər niyyət üçün ilk açar sözü sual kimi veririk → düzgün niyyət tapılmalıdır
+  let matched = 0;
+  const misses = [];
+  for (const it of intents) {
+    const probe = it.keywords[0];
+    const res = bot.respond(probe);
+    if (res.intent === it.id) matched++;
+    else misses.push(`${it.id} → ${res.intent} ("${probe}")`);
+  }
+  if (matched !== 30) throw new Error(`niyyət uyğunluğu ${matched}/30. ${misses.slice(0,4).join(' | ')}`);
+
+  // Cavablar boş olmamalı və HTML qalığı olmamalı
+  for (const it of intents) {
+    const res = bot.respond(it.keywords[0]);
+    if (!res.answer || res.answer.length < 25) throw new Error(`cavab çox qısa: ${it.id}`);
+    if (/undefined|NaN|\[object Object\]/.test(res.answer)) throw new Error(`cavabda zibil: ${it.id}`);
+  }
+
+  // Real istifadəçi sualları
+  const realQuestions = [
+    ['qalıq necə hesablanır?', 'balance'],
+    ['işçi necə əlavə edim', 'add_employee'],
+    ['vergi dərəcələri nələrdir', 'tax_rates'],
+    ['şifrəmi unutdum', 'forgot_password'],
+    ['mobil telefonda işləyir?', 'mobile'],
+    ['ödəniş necə qeyd edim', 'payment_add'],
+    ['hesablaşma vərəqəsi harada', 'payslip'],
+    ['toplu ödəniş', 'bulk_pay'],
+    ['biznes necə yaradım', 'business_create'],
+    ['bildirişlər harada', 'notifications']
+  ];
+  const wrong = [];
+  for (const [q, expected] of realQuestions) {
+    const res = bot.respond(q);
+    if (res.intent !== expected) wrong.push(`"${q}" → ${res.intent} (gözlənilən ${expected})`);
+  }
+  if (wrong.length) throw new Error(`real sual uyğunsuzluğu: ${wrong.join(' | ')}`);
+
+  // Fallback: tamamilə əlaqəsiz sual
+  const fb = bot.respond('zzz qqq xxx');
+  if (fb.intent !== 'fallback') throw new Error('fallback işləmədi');
+  if (!Array.isArray(fb.suggestions) || !fb.suggestions.length) throw new Error('fallback təklifləri boşdur');
+
+  // Azərbaycan hərfləri ilə də işləməlidir
+  const az = bot.respond('ƏMƏKHAQQI CƏDVƏLİ');
+  if (az.intent !== 'payroll_table') throw new Error('Azərbaycan hərfləri ilə uyğunluq yoxdur: ' + az.intent);
+
+  pass++;
+  log(`ok    chatbot (30/30 niyyət, 10 real sual, fallback, AZ hərfləri)`);
+} catch (err) {
+  fail++;
+  log(`ERROR chatbot: ${err.message}`);
+}
+
+// ---------------------------------------------------------------------------
+// Vergi hesablaması testləri (rəsmi nümunələrlə)
+// ---------------------------------------------------------------------------
+try {
+  const tax = await import('../assets/js/lib/tax.js');
+
+  const cases = [
+    [1500, 2026, 'private', { pit: 39, soc: 136, erSoc: 239, un: 7.5, med: 30, net: 1287.5 }],
+    [9000, 2026, 'private', { pit: 765, soc: 886, erSoc: 1324, un: 45, med: 82.5, net: 7221.5 }],
+    [1500, 2027, 'private', { pit: 65, soc: 136, erSoc: 239, un: 7.5, med: 30, net: 1261.5 }],
+    [9000, 2027, 'private', { pit: 815, soc: 886, erSoc: 1324, un: 45, med: 82.5, net: 7171.5 }],
+    [1500, 2028, 'private', { pit: 91, soc: 136, erSoc: 239, un: 7.5, med: 30, net: 1235.5 }],
+    [9000, 2028, 'private', { pit: 865, soc: 886, erSoc: 1324, un: 45, med: 82.5, net: 7121.5 }],
+    [9000, 2026, 'public', { pit: 1975, soc: 270, erSoc: 1980, un: 45, med: 165, net: 6545 }],
+    [2800, 2026, 'private', { pit: 105, soc: 266, erSoc: 434, un: 14, med: 51.5, net: 2363.5 }]
+  ];
+
+  const taxErrors = [];
+  for (const [gross, year, sector, exp] of cases) {
+    const r = tax.calculatePayroll(gross, year, sector);
+    if (r.incomeTax !== exp.pit) taxErrors.push(`${gross}/${year}/${sector} PIT ${r.incomeTax}≠${exp.pit}`);
+    if (r.socialEmployee !== exp.soc) taxErrors.push(`${gross}/${year}/${sector} sos ${r.socialEmployee}≠${exp.soc}`);
+    if (r.socialEmployer !== exp.erSoc) taxErrors.push(`${gross}/${year}/${sector} erSos ${r.socialEmployer}≠${exp.erSoc}`);
+    if (r.medicalEmployee !== exp.med) taxErrors.push(`${gross}/${year}/${sector} İTS ${r.medicalEmployee}≠${exp.med}`);
+    if (r.net !== exp.net) taxErrors.push(`${gross}/${year}/${sector} net ${r.net}≠${exp.net}`);
+  }
+  if (taxErrors.length) throw new Error(taxErrors.slice(0, 3).join(' | '));
+
+  // grossFromNet: tərs hesablama
+  const back = tax.grossFromNet(1287.5, 2026, 'private');
+  if (Math.abs(back - 1500) > 0.05) throw new Error(`grossFromNet 1500 gözlənilirdi, alındı ${back}`);
+
+  // Sıfır və mənfi dəyərlər
+  const zero = tax.calculatePayroll(0, 2026, 'private');
+  if (zero.net !== 0 || zero.incomeTax !== 0) throw new Error('sıfır maaş səhv hesablandı');
+  const neg = tax.calculatePayroll(-500, 2026, 'private');
+  if (neg.net !== 0) throw new Error('mənfi maaş sıfır olmalıdır');
+
+  // Dərəcə cədvəli
+  const rt = tax.rateTable(2026, 'private');
+  if (!Array.isArray(rt) || rt.length < 3) throw new Error('rateTable natamam');
+
+  pass++;
+  log(`ok    vergi hesablaması (8 rəsmi nümunə, tərs hesablama, sərhəd halları)`);
+} catch (err) {
+  fail++;
+  log(`ERROR vergi: ${err.message}`);
 }
 
 // Keyboard/ARIA yoxlaması — hər görünüşdə ən azı bir başlıq olmalıdır

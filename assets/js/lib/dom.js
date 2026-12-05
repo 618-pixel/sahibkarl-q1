@@ -89,6 +89,34 @@ export function openModal({ title, subtitle = '', body = '', footer = '', wide =
   root.hidden = false;
   document.body.style.overflow = 'hidden';
 
+  // Mobil klaviatura: görünən sahə hündürlüyünü izləyirik
+  const vv = window.visualViewport;
+  const syncVh = () => {
+    const h = vv && vv.height ? Math.round(vv.height) : window.innerHeight;
+    root.style.setProperty('--app-vh', h + 'px');
+    document.documentElement.style.setProperty('--app-vh', h + 'px');
+  };
+  syncVh();
+  if (vv) {
+    vv.addEventListener('resize', syncVh);
+    vv.addEventListener('scroll', syncVh);
+    wrap._vvSync = syncVh;
+  }
+
+  // Fokus olunan sahəni görünən sahəyə sürüşdürürük (klaviatura açılanda)
+  wrap.addEventListener('focusin', (e) => {
+    const field = e.target;
+    if (!field || !/^(INPUT|SELECT|TEXTAREA)$/.test(field.tagName)) return;
+    if (!window.matchMedia('(max-width: 980px)').matches) return;
+    setTimeout(() => {
+      try {
+        field.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      } catch {
+        field.scrollIntoView();
+      }
+    }, 240);
+  });
+
   const onKey = (e) => {
     if (e.key === 'Escape' && closable) {
       e.preventDefault();
@@ -127,6 +155,13 @@ export function closeModal(silent = false) {
   if (activeModal) {
     document.removeEventListener('keydown', activeModal.onKey);
     if (!silent && typeof activeModal.onClose === 'function') activeModal.onClose();
+  }
+
+  const closing = root.querySelector('.modal');
+  if (closing && closing._vvSync && window.visualViewport) {
+    window.visualViewport.removeEventListener('resize', closing._vvSync);
+    window.visualViewport.removeEventListener('scroll', closing._vvSync);
+    root.style.removeProperty('--app-vh');
   }
 
   root.hidden = true;

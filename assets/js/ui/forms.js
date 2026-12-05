@@ -14,6 +14,7 @@ import {
   todayISO, money, KIND_LABELS, METHOD_LABELS, LEAVE_LABELS, CURRENCIES,
   dateShort, toNumber, dateInput, monthLabel, currentPeriod
 } from '../lib/format.js';
+import { calculatePayroll } from '../lib/tax.js';
 
 function showErr(box, message) {
   if (!box) return;
@@ -1134,13 +1135,14 @@ export function openBulkPayModal({ rows, currency = 'AZN', period = currentPerio
  * Hesablaşma vərəqəsi (расчетный листок) — işçi üzrə aylıq detallı çap forması.
  * Excel/1C-dəki «расчетный листок» məntiqinin sadələşdirilmiş variantı.
  */
-export function openPayslipModal({ employee, payments = [], balances = [], currency = 'AZN', period, business = null }) {
+export function openPayslipModal({ employee, payments = [], balances = [], currency = 'AZN', period, business = null, taxMode = false, taxYear = 2026 }) {
   const rows = (payments || []).filter(
     (p) => p.employee_id === employee.id && (p.period || String(p.paid_at || '').slice(0, 7)) === period
   );
 
   const balance = (balances || []).find((b) => b.id === employee.id) || {};
   const salary = Number(employee.monthly_salary || 0);
+  const tax = taxMode ? calculatePayroll(salary, taxYear, 'private') : null;
 
   const sum = (kind) => rows.filter((p) => p.kind === kind).reduce((s, p) => s + Number(p.amount || 0), 0);
   const advance = sum('advance');
@@ -1175,6 +1177,24 @@ export function openPayslipModal({ employee, payments = [], balances = [], curre
           <div class="kv__row"><dt>İşə qəbul</dt><dd>${dateShort(employee.hire_date)}</dd></div>
           <div class="kv__row"><dt>Aylıq maaş</dt><dd>${money(salary, currency)}</dd></div>
         </dl>
+
+        ${tax ? `
+          <h3 style="font-size:12.5px;font-weight:700;margin:16px 0 7px">Vergi hesablaşması (${tax.year})</h3>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Göstərici</th><th class="num">Məbləğ</th></tr></thead>
+              <tbody>
+                <tr><td>Brutto əmək haqqı</td><td class="num">${money(tax.gross, currency)}</td></tr>
+                <tr><td>Gəlir vergisi (FŞGV)</td><td class="num" style="color:var(--danger)">−${money(tax.incomeTax, currency)}</td></tr>
+                <tr><td>DSMF (işçi)</td><td class="num" style="color:var(--danger)">−${money(tax.socialEmployee, currency)}</td></tr>
+                <tr><td>İşsizlikdən sığorta</td><td class="num" style="color:var(--danger)">−${money(tax.unemploymentEmployee, currency)}</td></tr>
+                <tr><td>İcbari tibbi sığorta</td><td class="num" style="color:var(--danger)">−${money(tax.medicalEmployee, currency)}</td></tr>
+                <tr><td><strong>Net (ələ keçən)</strong></td><td class="num"><strong>${money(tax.net, currency)}</strong></td></tr>
+                <tr><td>İşəgötürən xərci</td><td class="num">${money(tax.employerCost, currency)}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        ` : ''}
 
         <h3 style="font-size:12.5px;font-weight:700;margin:16px 0 7px">Hesablanmalar və ödənişlər</h3>
         <div class="table-wrap">
@@ -1239,6 +1259,15 @@ export function openPayslipModal({ employee, payments = [], balances = [], curre
           `İşçi: ${employee.full_name}`,
           `Vəzifə: ${employee.position || '—'}`,
           `Aylıq maaş: ${salary.toFixed(2)}`,
+          ...(tax
+            ? [
+                `Gəlir vergisi: ${tax.incomeTax.toFixed(2)}`,
+                `DSMF (işçi): ${tax.socialEmployee.toFixed(2)}`,
+                `İşsizlik: ${tax.unemploymentEmployee.toFixed(2)}`,
+                `İTS: ${tax.medicalEmployee.toFixed(2)}`,
+                `Net əmək haqqı: ${tax.net.toFixed(2)}`
+              ]
+            : []),
           '',
           'Tarix\tNöv\tÜsul\tMəbləğ'
         ];

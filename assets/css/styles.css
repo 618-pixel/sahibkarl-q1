@@ -1624,3 +1624,410 @@ table.data tfoot td {
 @media (max-width: 700px) {
   table.data tbody td:not([data-label])::before { display: none; }
 }
+
+/* ==========================================================================
+   MOBİL KLAVİATURA — görünən sahə (visualViewport) əsaslı hündürlük
+   Bu blok iOS/Android-də klaviatura açılanda modalların və tətbiqin
+   ekranı düzgün tutmasını təmin edir.
+   ========================================================================== */
+
+:root { --app-vh: 100dvh; }
+
+.app { min-height: var(--app-vh); }
+
+/* iOS-da klaviatura açılanda fixed elementlər layout viewport-a bağlı qalır,
+   ona görə modal qatını görünən sahəyə bərabər edirik. */
+.modal-root {
+  inset: 0 0 auto 0;
+  height: var(--app-vh);
+  max-height: var(--app-vh);
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.modal { max-height: calc(var(--app-vh) - 32px); }
+.modal__body { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scroll-padding-bottom: 45%; }
+
+.field__control input,
+.field__control select,
+.field__control textarea { scroll-margin-block: 96px; }
+
+@media (max-width: 980px) {
+  .sidebar { height: var(--app-vh); }
+}
+
+@media (max-width: 720px) {
+  .modal { max-height: calc(var(--app-vh) - 16px); }
+  .modal-root {
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    place-items: end center;
+  }
+  .modal__body {
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    /* klaviatura açılanda son sahə görünsün */
+    scroll-padding-bottom: 55%;
+  }
+  .modal__foot {
+    padding-bottom: calc(11px + env(safe-area-inset-bottom));
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+  }
+  /* iOS avtomatik zoom-unun qarşısı: sahə şrifti ən azı 16px */
+  .field__control input,
+  .field__control select,
+  .field__control textarea,
+  .auth-form input,
+  .toolbar select { font-size: 16px; }
+  .field__control { min-height: 44px; }
+  .field__control input,
+  .field__control select { padding: 11px 0; }
+  .checkbox input { width: 20px; height: 20px; }
+
+  /* Mobil sadələşdirmə */
+  .view { padding: 12px 12px 96px; }
+  .card__head { padding: 12px 13px; }
+  .topbar__actions { gap: 3px; }
+  .toolbar { gap: 6px; }
+  .toolbar .btn--ghost span:not(.btn__label) { display: none; }
+  .segmented--inline { width: 100%; }
+  .segmented--inline .segmented__btn { flex: 1 1 0; text-align: center; }
+}
+
+/* ==========================================================================
+   VERGİ HESABLAYICISI
+   ========================================================================== */
+
+.tax-hero .card__body { padding: 18px; }
+.tax-hero__top { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.tax-hero__top > div:first-child { flex: 1 1 200px; min-width: 0; }
+.tax-hero__title { font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
+.tax-hero__seal {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px; border-radius: 20px;
+  background: var(--accent-100); color: var(--accent);
+  font-size: 11px; font-weight: 700; white-space: nowrap;
+  flex: none;
+}
+
+.tax-controls { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 12px; margin-top: 16px; align-items: end; }
+.tax-mode { margin-bottom: 0; }
+.tax-mode .segmented__btn { padding: 9px 10px; }
+.tax-field { min-width: 0; }
+.tax-input-wrap {
+  display: flex; align-items: center; gap: 8px;
+  min-height: 46px; padding: 0 13px;
+  background: var(--surface);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  transition: border-color .13s ease, box-shadow .13s ease;
+}
+.tax-input-wrap:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
+}
+.tax-input-wrap input {
+  flex: 1 1 auto; min-width: 0; width: 100%;
+  border: 0; outline: 0; background: none;
+  font-size: 19px; font-weight: 700; letter-spacing: -.02em;
+  padding: 10px 0; color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.tax-input-wrap__suffix { font-size: 16px; font-weight: 700; color: var(--ink-3); flex: none; }
+.tax-selects { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; }
+
+.tax-quick { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 13px; }
+.chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 30px; padding: 5px 11px;
+  border-radius: 20px;
+  background: var(--surface-3);
+  border: 1px solid var(--line);
+  font-size: 12px; font-weight: 600; color: var(--ink-2);
+  transition: background .13s ease, border-color .13s ease, color .13s ease;
+}
+.chip:hover { background: var(--accent-100); border-color: var(--accent-200); color: var(--accent-600); }
+
+.tax-result { margin-top: 12px; }
+.tax-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.tax-stat {
+  position: relative;
+  padding: 14px 15px 13px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line-strong);
+  border-radius: var(--radius);
+  display: flex; flex-direction: column; gap: 3px;
+  min-width: 0;
+}
+.tax-stat--net { border-left-color: var(--accent); background: linear-gradient(180deg, var(--accent-100), var(--surface) 70%); }
+.tax-stat--gross { border-left-color: var(--info); }
+.tax-stat--tax { border-left-color: var(--danger); }
+.tax-stat--cost { border-left-color: var(--warn); }
+.tax-stat__label { font-size: 11px; font-weight: 600; color: var(--ink-3); letter-spacing: .01em; }
+.tax-stat__value { font-size: 20px; font-weight: 700; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+.tax-stat--net .tax-stat__value { color: var(--accent-600); }
+.tax-stat__hint { font-size: 10.5px; color: var(--ink-4); }
+
+.breakdown { display: flex; flex-direction: column; }
+.breakdown__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px 120px;
+  gap: 10px;
+  padding: 9px 15px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12.8px;
+  align-items: center;
+}
+.breakdown__row:last-child { border-bottom: 0; }
+.breakdown__row--head {
+  font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--ink-4); background: var(--surface-2);
+}
+.breakdown__row--total { font-weight: 700; background: var(--surface-2); border-top: 1px solid var(--line-strong); }
+.breakdown__row .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.breakdown__minus { color: var(--danger); }
+.breakdown__plus { color: var(--accent-600); }
+
+.tax-bars { display: grid; gap: 9px; padding: 14px 15px 4px; }
+.tax-bar { display: grid; grid-template-columns: 130px minmax(0, 1fr) 44px; gap: 9px; align-items: center; font-size: 11.5px; }
+.tax-bar__label { color: var(--ink-3); }
+.tax-bar__track { height: 8px; border-radius: 6px; background: var(--surface-3); overflow: hidden; }
+.tax-bar__fill { display: block; height: 100%; border-radius: 6px; transition: width .25s ease; }
+.tax-bar__fill--net { background: var(--accent); }
+.tax-bar__fill--tax { background: var(--danger); }
+.tax-bar__val { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.tax-explain { margin-top: 12px; }
+.tax-rates td { font-size: 12.5px; }
+.tax-disclaimer { margin-top: 14px; line-height: 1.65; }
+
+@media (max-width: 1080px) {
+  .tax-controls { grid-template-columns: 1fr 1fr; }
+  .tax-field { grid-column: 1 / -1; }
+  .tax-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .tax-hero .card__body { padding: 14px; }
+  .tax-controls { grid-template-columns: minmax(0, 1fr); }
+  .tax-selects { grid-template-columns: 1fr 1fr; }
+  .tax-stat__value { font-size: 17px; }
+  .breakdown__row { grid-template-columns: minmax(0, 1fr) 84px 84px; font-size: 12px; padding: 8px 12px; }
+  .tax-bar { grid-template-columns: 96px minmax(0, 1fr) 38px; font-size: 11px; }
+  .tax-quick { gap: 5px; }
+  .chip { min-height: 34px; }
+}
+
+/* ==========================================================================
+   CHATBOT (keyword-based köməkçi)
+   ========================================================================== */
+
+.chat-fab {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 260;
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: linear-gradient(160deg, var(--accent), var(--accent-600));
+  color: #fff;
+  box-shadow: 0 12px 26px -8px rgba(15, 90, 71, .6), 0 0 0 1px rgba(255,255,255,.08) inset;
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.chat-fab:hover { transform: translateY(-2px); }
+.chat-fab:active { transform: scale(.96); }
+.chat-fab__badge {
+  position: absolute; top: -2px; right: -2px;
+  width: 11px; height: 11px; border-radius: 50%;
+  background: var(--danger);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.chat {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding: 14px;
+  background: rgba(10, 18, 15, .32);
+}
+.chat__panel {
+  width: 100%;
+  max-width: 384px;
+  height: min(600px, calc(var(--app-vh) - 28px));
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  box-shadow: var(--shadow-3);
+  overflow: hidden;
+  animation: chatIn .18s ease-out;
+}
+@keyframes chatIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.chat__head {
+  display: flex; align-items: center; gap: 9px;
+  padding: 12px 13px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(160deg, var(--accent-600), var(--accent));
+  color: #fff;
+  flex: none;
+}
+.chat__avatar {
+  width: 32px; height: 32px; border-radius: 10px; flex: none;
+  display: grid; place-items: center;
+  background: rgba(255,255,255,.16);
+  border: 1px solid rgba(255,255,255,.22);
+}
+.chat__head h2 { font-size: 13px; font-weight: 700; }
+.chat__head p { font-size: 10.5px; opacity: .78; margin-top: 1px; }
+.chat__head .chat__close {
+  margin-left: auto; flex: none;
+  width: 28px; height: 28px; border-radius: 7px;
+  display: grid; place-items: center;
+  color: #fff; background: rgba(255,255,255,.14);
+}
+.chat__head .chat__close:hover { background: rgba(255,255,255,.24); }
+
+.chat__log {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 12px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  background: var(--surface-2);
+}
+.chat__msg {
+  max-width: 88%;
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  word-break: break-word;
+  animation: msgIn .16s ease-out;
+}
+@keyframes msgIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.chat__msg--bot {
+  align-self: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-bottom-left-radius: 4px;
+  color: var(--ink-2);
+}
+.chat__msg--user {
+  align-self: flex-end;
+  background: var(--accent);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+.chat__msg b { font-weight: 700; }
+.chat__msg ul { margin: 6px 0 0; padding-left: 16px; list-style: disc; }
+.chat__msg li { margin-bottom: 3px; }
+
+.chat__suggest {
+  display: flex; gap: 6px;
+  padding: 8px 12px 2px;
+  overflow-x: auto;
+  flex: none;
+  scrollbar-width: none;
+}
+.chat__suggest::-webkit-scrollbar { display: none; }
+.chat__suggest button {
+  flex: none;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.chat__suggest button:hover { border-color: var(--accent); color: var(--accent-600); }
+
+.chat__form {
+  display: flex; align-items: flex-end; gap: 7px;
+  padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  flex: none;
+}
+.chat__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-height: 92px;
+  resize: none;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--ink);
+  outline: none;
+}
+.chat__input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent); }
+.chat__send {
+  flex: none;
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  display: grid; place-items: center;
+  background: var(--accent);
+  color: #fff;
+}
+.chat__send:hover { background: var(--accent-600); }
+.chat__send:disabled { opacity: .45; }
+
+@media (max-width: 720px) {
+  .chat { padding: 0; align-items: flex-end; }
+  .chat__panel {
+    max-width: none;
+    height: calc(var(--app-vh) - 40px);
+    border-radius: 16px 16px 0 0;
+    border-bottom: 0;
+  }
+  .chat__msg { font-size: 13px; }
+  .chat-fab { right: 12px; bottom: calc(72px + env(safe-area-inset-bottom)); width: 48px; height: 48px; }
+  /* Mobil: toast-lar chatbot düyməsinin üstündə görünsün */
+  .toast-stack { bottom: calc(130px + env(safe-area-inset-bottom)); }
+}
+
+/* ==========================================================================
+   Biznes statusu banneri (admin tərəfindən dayandırılıb/bağlanıb)
+   ========================================================================== */
+
+.bizstate {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 11px 20px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  border-bottom: 1px solid transparent;
+}
+.bizstate strong { display: block; font-size: 12.8px; font-weight: 700; margin-bottom: 1px; }
+.bizstate svg { flex: none; margin-top: 1px; }
+.bizstate--suspended {
+  background: var(--warn-100);
+  color: var(--warn);
+  border-bottom-color: color-mix(in srgb, var(--warn) 25%, transparent);
+}
+.bizstate--closed {
+  background: var(--danger-100);
+  color: var(--danger);
+  border-bottom-color: color-mix(in srgb, var(--danger) 25%, transparent);
+}
+.bizstate--info {
+  background: var(--info-100);
+  color: var(--info);
+  border-bottom-color: color-mix(in srgb, var(--info) 25%, transparent);
+}
+@media (max-width: 720px) {
+  .bizstate { padding: 10px 13px; font-size: 12px; }
+}

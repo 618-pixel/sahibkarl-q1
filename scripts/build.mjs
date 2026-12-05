@@ -16,7 +16,7 @@ const FALLBACK_PUBLISHABLE_KEY = 'sb_publishable_rpAj9mu7MBmZ5N9fQBT2Ng_3C5pnvDC
 const FALLBACK_ANON_KEY =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJjemF0YXhiYWd4a3FucXNwc2plIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyMDM1NjEsImV4cCI6MjExMDc3OTU2MX0.PfV21hpw2_P84pMFT9DhvL4AJTN_f6fsCQNgdBj_73A';
 
-const COPY = ['index.html', 'manifest.webmanifest', 'assets'];
+const COPY = ['index.html', 'admin.html', 'manifest.webmanifest', 'assets'];
 
 const REQUIRED_HTML_REFS = [
   'assets/css/styles.css',
@@ -25,6 +25,13 @@ const REQUIRED_HTML_REFS = [
   'assets/js/app.js',
   'assets/img/logo-mark.png',
   'assets/img/favicon-32.png'
+];
+
+const ADMIN_HTML_REFS = [
+  'assets/css/admin.css',
+  'assets/js/admin.js',
+  'assets/js/config.js',
+  'assets/js/vendor/supabase.js'
 ];
 
 const log = (msg) => process.stdout.write(`[build] ${msg}\n`);
@@ -181,6 +188,18 @@ async function main() {
     if (!html.includes(ref)) errors.push(`index.html daxilində istinad yoxdur: ${ref}`);
     if (!(await exists(path.join(DIST, ref)))) errors.push(`Build nəticəsində fayl yoxdur: ${ref}`);
   }
+
+  // Admin səhifəsi yoxlaması
+  const adminHtml = await readFile(path.join(DIST, 'admin.html'), 'utf8');
+  if (/<script[^>]+src="https?:\/\//i.test(adminHtml)) errors.push('admin.html xarici script yükləyir.');
+  for (const ref of ADMIN_HTML_REFS) {
+    if (!adminHtml.includes(ref)) errors.push(`admin.html daxilində istinad yoxdur: ${ref}`);
+    if (!(await exists(path.join(DIST, ref)))) errors.push(`Build nəticəsində fayl yoxdur: ${ref}`);
+  }
+  if (!/name="robots"\s+content="noindex/i.test(adminHtml)) {
+    errors.push('admin.html noindex meta etiketi daşımır.');
+  }
+  log('admin.html yoxlanıldı');
 
   const iconIds = new Set([...html.matchAll(/<symbol id="([^"]+)"/g)].map((m) => m[1]));
   const usedIcons = new Set();

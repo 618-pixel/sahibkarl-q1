@@ -220,6 +220,20 @@ export async function changePassword(newPassword) {
   if (error) throw error;
 }
 
+/**
+ * Admin tərəfindən dayandırılmış / bağlanmış bizneslər.
+ * Bunlar istifadəçiyə yalnız oxu rejimində görünür.
+ */
+export async function listBlockedBusinesses() {
+  try {
+    const { data, error } = await getClient().rpc('session_blocked_businesses');
+    if (error) return [];
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+}
+
 export async function loadContext(session) {
   const sb = getClient();
   const user = session?.user;
@@ -251,7 +265,7 @@ export async function loadContext(session) {
     const ids = [...new Set(myEmployees.map((e) => e.business_id))];
     const { data } = await sb
       .from('businesses')
-      .select('id,name,currency,phone,email,address,owner_id,pay_day')
+      .select('id,name,currency,phone,email,address,owner_id,pay_day,status')
       .in('id', ids);
     memberBusinesses = (data || []).map((b) => ({
       ...b,
