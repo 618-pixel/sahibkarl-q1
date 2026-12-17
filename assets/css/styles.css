@@ -3483,3 +3483,97 @@ html[data-theme='light'] .list-row {
   color: var(--accent);
   border-color: var(--accent-200);
 }
+/* Mobil navbar və tema düyməsinin səliqəli görünüşü */
+#lp-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 32px;
+  padding: 0 8px;
+  color: var(--ink) !important;
+  flex-shrink: 0;
+}
+
+#lp-theme-toggle svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .lp-nav__inner {
+    height: auto;
+    min-height: 58px;
+    padding: 8px 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .lp-brand {
+    font-size: 14.5px;
+    gap: 7px;
+  }
+
+  .lp-brand img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .lp-nav__actions {
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  .lp-nav__actions .btn--sm {
+    padding: 6px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .landing > main,
+  #lp-top {
+    padding-top: 64px !important;
+  }
+
+  .lp-hero {
+    padding: 24px 0 32px;
+    gap: 24px;
+  }
+
+  .lp-hero__grid {
+    gap: 24px;
+  }
+
+  .lp-hero__cta .btn--lg {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  /* Demo kartındakı 3 bloku telefonda 3 sütun və ya səliqəli grid saxla */
+  .lp-preview__stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px;
+  }
+
+  .lp-mini-stat {
+    padding: 8px;
+  }
+
+  .lp-mini-stat strong {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 390px) {
+  .lp-nav__inner {
+    justify-content: space-between;
+  }
+
+  .lp-nav__actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
