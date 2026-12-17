@@ -30,13 +30,308 @@
       <button class="btn btn--primary" type="button" id="fatal-retry">Yenidən cəhd et</button>
     </div>
   </section>
+<div class="landing" id="landing-screen" hidden>
+    <header class="lp-nav">
+      <div class="lp-wrap lp-nav__inner">
+        <a href="#top" class="lp-brand">
+          <img src="assets/img/logo-mark.png" alt="RahatHesab" width="32" height="32" />
+          <span>RahatHesab</span>
+        </a>
+        <nav class="lp-nav__links">
+          <a href="#lp-steps">Necə işləyir?</a>
+          <a href="#lp-features">İmkanlar</a>
+          <a href="#lp-demo">Demo görünüş</a>
+        </nav>
+        <div class="lp-nav__actions">
+          <button type="button" class="btn btn--ghost btn--sm" id="lp-theme-toggle" aria-label="Tema dəyiş">
+            <svg viewBox="0 0 24 24" width="15" height="15"><use href="#i-moon"></use></svg>
+          </button>
+          <button type="button" class="btn btn--ghost btn--sm" data-open-auth="login">Daxil ol</button>
+          <button type="button" class="btn btn--primary btn--sm" data-open-auth="register">Pulsuz başla ↗</button>
+        </div>
+      </div>
+    </header>
 
+    <main id="top">
+      <section class="lp-hero">
+        <div class="lp-wrap lp-hero__grid">
+          <div class="lp-hero__text">
+            <span class="lp-eyebrow">Kiçik bizneslər üçün əməkhaqqı uçotu</span>
+            <h1>Əməkhaqqı və işçi uçotu, <em>nəhayət sadə.</em></h1>
+            <p>İşçiləri bir yerdə saxlayın, avans və maaş ödənişlərini qeyd edin, qalıq borcu və vergiləri sistem özü hesablasın.</p>
+            <div class="lp-hero__cta">
+              <button type="button" class="btn btn--primary btn--lg" data-open-auth="register">Pulsuz başla ↗</button>
+              <a href="#lp-steps" class="btn btn--ghost btn--lg">Necə işləyir?</a>
+            </div>
+          </div>
+
+          <div class="lp-preview" id="lp-demo" aria-label="Platforma nümunə görünüşü">
+            <div class="lp-preview__top">
+              <span class="lp-dots"><i></i><i></i><i></i></span>
+              <span class="lp-pill">DEMO · nümunə data</span>
+            </div>
+            <div class="lp-preview__tabs">
+              <span class="is-active">İcmal</span>
+              <span>İşçilər</span>
+              <span>Ödənişlər</span>
+              <span>Vergi</span>
+            </div>
+            <div class="lp-preview__stats">
+              <div class="lp-mini-stat">
+                <small>Aktiv işçi</small>
+                <strong>6</strong>
+                <span class="lp-up">+2 bu ay</span>
+              </div>
+              <div class="lp-mini-stat">
+                <small>Ödənilib</small>
+                <strong>3 450 ₼</strong>
+                <span class="lp-up">82%</span>
+              </div>
+              <div class="lp-mini-stat lp-mini-stat--warn">
+                <small>Qalıq borc</small>
+                <strong>750 ₼</strong>
+                <span>2 işçi</span>
+              </div>
+            </div>
+            <div class="lp-preview__bars" aria-hidden="true">
+              <span style="height: 45%"></span>
+              <span style="height: 68%"></span>
+              <span style="height: 52%"></span>
+              <span style="height: 80%"></span>
+              <span style="height: 64%"></span>
+              <span style="height: 92%"></span>
+            </div>
+            <div class="lp-preview__tip">
+              <strong>Köməkçi:</strong> Bu ay 2 işçinin maaş ödənişi qalıb. Bir kliklə qəbzi hazırla.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section" id="lp-steps">
+        <div class="lp-wrap">
+          <h2 class="lp-title">Üç addım.</h2>
+          <p class="lp-sub">Biznesi yarat, işçiləri əlavə et, rahat idarə et.</p>
+          <div class="lp-steps">
+            <article class="lp-card">
+              <span class="lp-step-num">01</span>
+              <h3>Biznesini yarat</h3>
+              <p>Qeydiyyatdan keç, biznesinin adını yaz və bir neçə saniyəyə hazır panelə daxil ol.</p>
+            </article>
+            <article class="lp-card">
+              <span class="lp-step-num">02</span>
+              <h3>İşçiləri və ödənişləri yaz</h3>
+              <p>Maaş, avans, iş saatı və məzuniyyətləri qeyd et — qalıq borc avtomatik yenilənsin.</p>
+            </article>
+            <article class="lp-card">
+              <span class="lp-step-num">03</span>
+              <h3>Hesabat və nəzarət</h3>
+              <p>Aylıq xərclərə, vergi hesablamasına və hər əməliyyatın jurnalına bir ekrandan bax.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section" id="lp-features">
+        <div class="lp-wrap">
+          <span class="lp-eyebrow">İMKANLAR</span>
+          <h2 class="lp-title">Cədvəl deyil. <em>Biznes köməkçin.</em></h2>
+          <p class="lp-sub">RahatHesab maaşları, avansları və qalıqları sənin yerinə izləyir.</p>
+          <div class="lp-features">
+            <article class="lp-card">
+              <h3>Avtomatik hesablama</h3>
+              <p>Hər ödəniş və avans yazıldıqda qalıq borc və aylıq cəm dərhal yenilənir.</p>
+            </article>
+            <article class="lp-card">
+              <h3>İşçi kabineti</h3>
+              <p>Hər işçi öz kodu ilə daxil olub maaşını, ödənişlərini və məzuniyyətini görür.</p>
+            </article>
+            <article class="lp-card">
+              <h3>Vergi hesablayıcısı</h3>
+              <p>Brüt və net maaşı, tutulmaları və işəgötürən xərcini bir kliklə hesabla.</p>
+            </article>
+            <article class="lp-card">
+              <h3>Ağıllı köməkçi</h3>
+              <p>Sualını yaz — sistem içində əməliyyatları tapmaqda və izah etməkdə kömək edir.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-cta">
+        <div class="lp-wrap lp-cta__box">
+          <div>
+            <h2>Biznesinin hesabını bu gün qaydaya sal.</h2>
+            <p>Qeydiyyat pulsuzdur. Telefonda və kompüterdə eyni rahatlıqla işləyir.</p>
+          </div>
+          <div class="lp-hero__cta">
+            <button type="button" class="btn btn--primary btn--lg" data-open-auth="register">Pulsuz başla ↗</button>
+            <button type="button" class="btn btn--ghost btn--lg" data-open-auth="login">Daxil ol</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="lp-foot">
+      <div class="lp-wrap">© 2026 RahatHesab — Əməkhaqqı və işçi uçotu</div>
+    </footer>
+  </div>
+  <div class="landing" id="landing-screen" hidden>
+    <header class="lp-nav">
+      <div class="lp-wrap lp-nav__inner">
+        <a href="#lp-top" class="lp-brand">
+          <img src="assets/img/logo-mark.png" alt="RahatHesab" width="32" height="32" />
+          <span>RahatHesab</span>
+        </a>
+        <nav class="lp-nav__links">
+          <a href="#lp-steps">Necə işləyir?</a>
+          <a href="#lp-features">İmkanlar</a>
+          <a href="#lp-demo">Demo görünüş</a>
+        </nav>
+        <div class="lp-nav__actions">
+          <button type="button" class="btn btn--ghost btn--sm" id="lp-theme-toggle" aria-label="Tema dəyiş">
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><use href="#i-moon"></use></svg>
+          </button>
+          <button type="button" class="btn btn--ghost btn--sm" data-open-auth="login">Daxil ol</button>
+          <button type="button" class="btn btn--primary btn--sm" data-open-auth="register">Pulsuz başla ↗</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="lp-top">
+      <section class="lp-hero">
+        <div class="lp-wrap lp-hero__grid">
+          <div class="lp-hero__text">
+            <span class="lp-eyebrow">Kiçik bizneslər üçün əməkhaqqı uçotu</span>
+            <h1>Əməkhaqqı və işçi uçotu, <em>nəhayət sadə.</em></h1>
+            <p>İşçiləri bir yerdə saxlayın, avans və maaş ödənişlərini qeyd edin, qalıq borcu və vergiləri sistem özü hesablasın.</p>
+            <div class="lp-hero__cta">
+              <button type="button" class="btn btn--primary btn--lg" data-open-auth="register">Pulsuz başla ↗</button>
+              <a href="#lp-steps" class="btn btn--ghost btn--lg">Necə işləyir?</a>
+            </div>
+          </div>
+
+          <div class="lp-preview" id="lp-demo" aria-label="Platforma nümunə görünüşü">
+            <div class="lp-preview__top">
+              <span class="lp-dots"><i></i><i></i><i></i></span>
+              <span class="lp-pill">DEMO · nümunə data</span>
+            </div>
+            <div class="lp-preview__tabs">
+              <span class="is-active">İcmal</span>
+              <span>İşçilər</span>
+              <span>Ödənişlər</span>
+              <span>Vergi</span>
+            </div>
+            <div class="lp-preview__stats">
+              <div class="lp-mini-stat">
+                <small>Aktiv işçi</small>
+                <strong>6</strong>
+                <span class="lp-up">+2 bu ay</span>
+              </div>
+              <div class="lp-mini-stat">
+                <small>Ödənilib</small>
+                <strong>3 450 ₼</strong>
+                <span class="lp-up">82%</span>
+              </div>
+              <div class="lp-mini-stat lp-mini-stat--warn">
+                <small>Qalıq borc</small>
+                <strong>750 ₼</strong>
+                <span>2 işçi</span>
+              </div>
+            </div>
+            <div class="lp-preview__bars" aria-hidden="true">
+              <span style="height: 45%"></span>
+              <span style="height: 68%"></span>
+              <span style="height: 52%"></span>
+              <span style="height: 80%"></span>
+              <span style="height: 64%"></span>
+              <span style="height: 92%"></span>
+            </div>
+            <div class="lp-preview__tip">
+              <strong>Köməkçi:</strong> Bu ay 2 işçinin maaş ödənişi qalıb. Qəbzləri və hesabatı bir ekrandan izlə.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section" id="lp-steps">
+        <div class="lp-wrap">
+          <h2 class="lp-title">Üç addım.</h2>
+          <p class="lp-sub">Biznesi yarat, işçiləri əlavə et, rahat idarə et.</p>
+          <div class="lp-steps">
+            <article class="lp-card">
+              <span class="lp-step-num">01</span>
+              <h3>Biznesini yarat</h3>
+              <p>Qeydiyyatdan keç, biznesinin adını yaz və bir neçə saniyəyə hazır panelə daxil ol.</p>
+            </article>
+            <article class="lp-card">
+              <span class="lp-step-num">02</span>
+              <h3>İşçiləri və ödənişləri yaz</h3>
+              <p>Maaş, avans, iş saatı və məzuniyyətləri qeyd et — qalıq borc avtomatik yenilənsin.</p>
+            </article>
+            <article class="lp-card">
+              <span class="lp-step-num">03</span>
+              <h3>Hesabat və nəzarət</h3>
+              <p>Aylıq xərclərə, vergi hesablamasına və hər əməliyyatın jurnalına bir ekrandan bax.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section" id="lp-features">
+        <div class="lp-wrap">
+          <span class="lp-eyebrow">İMKANLAR</span>
+          <h2 class="lp-title">Cədvəl deyil. <em>Biznes köməkçin.</em></h2>
+          <p class="lp-sub">RahatHesab maaşları, avansları və qalıqları sənin yerinə izləyir.</p>
+          <div class="lp-features">
+            <article class="lp-card">
+              <h3>Avtomatik hesablama</h3>
+              <p>Hər ödəniş və avans yazıldıqda qalıq borc və aylıq cəm dərhal yenilənir.</p>
+            </article>
+            <article class="lp-card">
+              <h3>İşçi kabineti</h3>
+              <p>Hər işçi öz kodu ilə daxil olub maaşını, ödənişlərini və məzuniyyətini görür.</p>
+            </article>
+            <article class="lp-card">
+              <h3>Vergi hesablayıcısı</h3>
+              <p>Brüt və net maaşı, tutulmaları və işəgötürən xərcini bir kliklə hesabla.</p>
+            </article>
+            <article class="lp-card">
+              <h3>Ağıllı köməkçi</h3>
+              <p>Sualını yaz — sistem içində əməliyyatları tapmaqda və izah etməkdə kömək edir.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-cta">
+        <div class="lp-wrap lp-cta__box">
+          <div>
+            <h2>Biznesinin hesabını bu gün qaydaya sal.</h2>
+            <p>Qeydiyyat pulsuzdur. Telefonda və kompüterdə eyni rahatlıqla işləyir.</p>
+          </div>
+          <div class="lp-hero__cta">
+            <button type="button" class="btn btn--primary btn--lg" data-open-auth="register">Pulsuz başla ↗</button>
+            <button type="button" class="btn btn--ghost btn--lg" data-open-auth="login">Daxil ol</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="lp-foot">
+      <div class="lp-wrap">© 2026 RahatHesab — Əməkhaqqı və işçi uçotu</div>
+    </footer>
+  </div>
   <main class="auth" id="auth-screen" hidden>
     <aside class="auth__aside">
-      <div class="auth__brand">
-        <img class="auth__logo" src="assets/img/logo-mark.png" alt="" width="38" height="38" />
-        <span class="brand__name">RahatHesab</span>
-      </div>
+      <button type="button" class="btn btn--ghost btn--sm auth__back" id="auth-back-landing" data-back-landing>
+        ← Geri
+      </button>
+
+    <div class="auth__brand">
+      <img src="assets/img/logo-mark.png" alt="RahatHesab" width="32" height="32" />
+      <span>RahatHesab</span>
+    </div>
 
       <div class="auth__pitch">
         <h1>Əməkhaqqı uçotu, nəhayət sadə.</h1>

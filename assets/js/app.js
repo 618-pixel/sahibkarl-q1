@@ -123,7 +123,7 @@ export async function boot() {
   onAuthChange((event) => {
     if (event === 'SIGNED_OUT') {
       resetState();
-      showAuth();
+      showLanding();
     }
   });
 
@@ -135,7 +135,7 @@ export async function boot() {
     syncSet('offline', 'Oflayn');
   });
 
-  let lastFocusRefresh = 0;
+ let lastFocusRefresh = 0;
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'visible') return;
     if ($('#app-shell').hidden || !activeSpace()) return;
@@ -148,16 +148,17 @@ export async function boot() {
   try {
     const session = await getSession();
     if (session) await startApp(session);
-    else showAuth();
+    else showLanding();
   } catch (err) {
-    showAuth();
+    showLanding();
   }
 }
-
 function showFatal(error) {
   $('#boot-screen').hidden = true;
   $('#app-shell').hidden = true;
   $('#auth-screen').hidden = true;
+  const landing = $('#landing-screen');
+  if (landing) landing.hidden = true;
   $('#fatal-screen').hidden = false;
 
   const msg = $('#fatal-message');
@@ -165,6 +166,44 @@ function showFatal(error) {
 
   const retry = $('#fatal-retry');
   if (retry) retry.onclick = () => window.location.reload();
+}
+
+function showLanding() {
+  $('#boot-screen').hidden = true;
+  $('#fatal-screen').hidden = true;
+  $('#app-shell').hidden = true;
+  $('#auth-screen').hidden = true;
+  const landing = $('#landing-screen');
+  if (landing) landing.hidden = false;
+  bindLanding();
+}
+
+let landingBound = false;
+function bindLanding() {
+  if (landingBound) return;
+  landingBound = true;
+
+  applyTheme(getStoredTheme());
+  $('#lp-theme-toggle')?.addEventListener('click', toggleTheme);
+
+  $$('[data-open-auth]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.openAuth || 'login';
+      const landing = $('#landing-screen');
+      if (landing) landing.hidden = true;
+      showAuth();
+      const tabBtn = $(`[data-auth-tab="${mode}"]`);
+      if (tabBtn) tabBtn.click();
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    const backBtn = e.target.closest('[data-back-landing]');
+    if (!backBtn) return;
+    const auth = $('#auth-screen');
+    if (auth) auth.hidden = true;
+    showLanding();
+  });
 }
 
 /* ---------------------------------------------------------------- yaddaş */
@@ -296,12 +335,6 @@ function syncIdle() {
   syncSet('ok', 'Hazır');
 }
 
-/**
- * Mobil klaviatura düzəlişi.
- * iOS/Android-də klaviatura açılanda layout viewport dəyişmir, fixed elementlər
- * ekranın altında qalır. visualViewport.height ilə CSS dəyişənini yeniləyirik
- * ki, modallar və chatbot görünən sahəyə sığsın.
- */
 function syncViewportHeight() {
   const vv = window.visualViewport;
   const apply = () => {
@@ -319,10 +352,6 @@ function syncViewportHeight() {
   window.addEventListener('orientationchange', () => setTimeout(apply, 250));
 }
 
-/**
- * Fokus olunan sahəni modal daxilində görünən sahəyə sürüşdürür.
- * Mobil klaviatura açılanda son sahələrin gizli qalmasının qarşısını alır.
- */
 export function ensureFieldVisible(field) {
   if (!field || typeof field.scrollIntoView !== 'function') return;
   const isMobile = window.matchMedia('(max-width: 980px)').matches;
@@ -410,7 +439,7 @@ export async function startApp(session) {
       return;
     }
     resetState();
-    showAuth();
+    showLanding();
     toast(friendlyError(err), 'error', 6000);
   }
 }
@@ -492,6 +521,8 @@ function showApp() {
   $('#boot-screen').hidden = true;
   $('#fatal-screen').hidden = true;
   $('#auth-screen').hidden = true;
+  const landing = $('#landing-screen');
+  if (landing) landing.hidden = true;
   $('#app-shell').hidden = false;
   document.title = 'RahatHesab — Əməkhaqqı və işçi ucotu';
 
@@ -511,10 +542,6 @@ function showApp() {
   mountChatbot();
 }
 
-/**
- * Admin tərəfindən dayandırılmış/bağlanmış biznes üçün yuxarı xəbərdarlıq.
- * Yazma əməliyyatları bazada RLS ilə artıq bağlanıb — bu yalnız izahatdır.
- */
 function renderBusinessStateBanner() {
   const el = $('#bizstate-banner');
   if (!el) return;
@@ -635,7 +662,7 @@ function bindShell() {
       /* sessiya artıq bağlı ola bilər */
     }
     resetState();
-    showAuth();
+    showLanding();
     toast('Hesabdan çıxdınız.', 'info');
   });
 
